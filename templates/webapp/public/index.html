@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F5FBF8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1513" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="{{APP_DESCRIPTION}}">
+  <title>{{APP_NAME}}</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="design/brand/app-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="design/brand/app-icon-192.png">
+  <script src="design/js/theme-init.js"></script>
+  <link rel="stylesheet" href="design/css/design.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="fx-skip-link" href="#main">Skip to content</a>
+  <!-- Bottom bar on compact windows, rail from 600 px. Hidden on full-screen flows (data-nav="hidden"). -->
+  <div class="fx-shell" id="shell" data-nav="visible">
+    <nav class="fx-nav" aria-label="Main"><ul class="fx-nav__list" id="nav" role="list"></ul></nav>
+    <div class="fx-shell__main">
+      <div class="app-notices" id="notices"></div>
+      <main id="main" tabindex="-1"></main>
+    </div>
+  </div>
+  <noscript><p>This app needs JavaScript.</p></noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

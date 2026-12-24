@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F5FBF8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1513" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="design/brand/app-mark.svg" type="image/svg+xml">
+  <script src="design/js/theme-init.js"></script>
+  <link rel="stylesheet" href="design/css/design.css">
+  <link rel="stylesheet" href="css/site.css">
+  <title>Contact - {{APP_NAME}}</title>
+</head>
+<body>
+  <a class="fx-skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="fx-container site-header__inner">
+      <a class="fx-header" href="index.html">
+        <svg class="fx-header__logo" viewBox="0 0 56 56" aria-hidden="true"><use href="design/icons/sprite.svg#mark"/></svg>
+        <span class="fx-header__name">{{APP_NAME}}</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="site-nav" role="list">
+          <li><a class="fx-button fx-button--text" href="index.html">Home</a></li>
+          <li><a class="fx-button fx-button--text" href="about.html">About</a></li>
+          <li><a class="fx-button fx-button--text" href="contact.html" aria-current="page">Contact</a></li>
+          <li><button class="fx-button fx-button--outlined" type="button" id="theme-toggle"><svg class="fx-icon" aria-hidden="true"><use href="design/icons/sprite.svg#icon-dark-mode"/></svg><span>Theme: System</span></button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="fx-container section">
+    <div class="fx-stack fx-stack--lg fx-reading">
+      <h1 class="fx-type-headline-large">Contact</h1>
+      <form id="contact-form" class="fx-stack fx-stack--lg" novalidate>
+        <div class="fx-field">
+          <label class="fx-field__label" for="name">Name (required)</label>
+          <input class="fx-field__control" id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+          <p class="fx-field__error" id="name-error" role="alert" hidden><svg class="fx-icon" aria-hidden="true"><use href="design/icons/sprite.svg#icon-error"/></svg><span></span></p>
+        </div>
+        <div class="fx-field">
+          <label class="fx-field__label" for="email">Email (required)</label>
+          <input class="fx-field__control" id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+          <p class="fx-field__error" id="email-error" role="alert" hidden><svg class="fx-icon" aria-hidden="true"><use href="design/icons/sprite.svg#icon-error"/></svg><span></span></p>
+        </div>
+        <div class="fx-field">
+          <label class="fx-field__label" for="message">Message (required)</label>
+          <textarea class="fx-field__control" id="message" name="message" rows="5" maxlength="2000" required aria-describedby="message-error message-counter"></textarea>
+          <p class="fx-field__counter" id="message-counter" aria-live="polite">0 of 2000</p>
+          <p class="fx-field__error" id="message-error" role="alert" hidden><svg class="fx-icon" aria-hidden="true"><use href="design/icons/sprite.svg#icon-error"/></svg><span></span></p>
+        </div>
+        <div><button class="fx-button fx-button--lg" type="submit"><svg class="fx-icon" aria-hidden="true"><use href="design/icons/sprite.svg#icon-send"/></svg>Send</button></div>
+        <p class="fx-notice fx-notice--caution" id="form-status" role="status" hidden></p>
+      </form>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="fx-container fx-cluster">
+      <p>&copy; {{YEAR}} {{APP_NAME}}</p>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+  <script type="module" src="js/site.js"></script>
+  <script type="module" src="js/contact.js"></script>
+</body>
+</html>

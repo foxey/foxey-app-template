@@ -1,0 +1,444 @@
+/* Components. Class prefix fx-. Colours only from --md-sys-color-* and --fx-status-* variables, sizes from tokens.
+   Breakpoints (media queries cannot read variables): 600px (medium) and 840px (expanded), the Material 3 window
+   size classes in tokens.json. */
+
+/* ---------- Icon ---------- */
+.fx-icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  flex: none;
+  fill: currentColor;
+}
+
+/* ---------- Loading indicator (Expressive: a shape that morphs while it spins) ---------- */
+.fx-loading {
+  display: inline-block;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  flex: none;
+  background: currentColor;
+  border-radius: 30%;
+  animation: fx-morph 1.6s var(--fx-motion-easing-spatial) infinite;
+}
+@keyframes fx-morph {
+  0%   { border-radius: 30%; transform: rotate(0deg); }
+  25%  { border-radius: 50%; }
+  50%  { border-radius: 20% 50% 20% 50%; transform: rotate(180deg); }
+  75%  { border-radius: 50%; }
+  100% { border-radius: 30%; transform: rotate(360deg); }
+}
+
+/* ---------- Buttons: fully rounded, icon and visible label, at least 48 px ---------- */
+.fx-button {
+  --_bg: var(--md-sys-color-primary);
+  --_fg: var(--md-sys-color-on-primary);
+  --_border: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fx-space-sm);
+  min-block-size: var(--fx-size-target);
+  padding: 0 var(--fx-space-lg);
+  border: 1px solid var(--_border);
+  border-radius: var(--fx-radius-pill);
+  background-color: var(--_bg);
+  color: var(--_fg);
+  font: inherit;
+  font-size: var(--md-sys-typescale-label-large-size);
+  line-height: var(--md-sys-typescale-label-large-line);
+  font-weight: 600;
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--fx-motion-duration-short) var(--fx-motion-easing-effects),
+    border-radius var(--fx-motion-duration-medium) var(--fx-motion-easing-spatial);
+  user-select: none;
+}
+.fx-button:hover { background-image: linear-gradient(color-mix(in srgb, currentColor 8%, transparent), color-mix(in srgb, currentColor 8%, transparent)); }
+.fx-button:active { background-image: linear-gradient(color-mix(in srgb, currentColor 12%, transparent), color-mix(in srgb, currentColor 12%, transparent)); }
+.fx-button--lg { min-block-size: var(--fx-size-row); padding-inline: var(--fx-space-xl); }
+.fx-button--block { display: flex; inline-size: 100%; }
+.fx-button--tonal { --_bg: var(--md-sys-color-secondary-container); --_fg: var(--md-sys-color-on-secondary-container); }
+.fx-button--outlined { --_bg: transparent; --_fg: var(--md-sys-color-primary); --_border: var(--md-sys-color-outline); }
+.fx-button--text { --_bg: transparent; --_fg: var(--md-sys-color-primary); padding-inline: var(--fx-space-md); }
+.fx-button--danger { --_bg: var(--md-sys-color-error); --_fg: var(--md-sys-color-on-error); }
+
+/* Inactive: stays the same size, position, icon and label, and is exposed as disabled. Use it only where the
+   design language allows it (a send button with no text, a save button of an incomplete form). Everywhere else
+   leave the action out. */
+.fx-button:disabled,
+.fx-button[aria-disabled='true'] {
+  opacity: 0.38;
+  cursor: not-allowed;
+  background-image: none;
+}
+/* Pending: the loading indicator takes the icon's place, a second tap does nothing. */
+.fx-button[aria-busy='true'] {
+  cursor: progress;
+  pointer-events: none;
+}
+
+.fx-icon-button {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--fx-size-target);
+  block-size: var(--fx-size-target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--fx-radius-pill);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+}
+.fx-icon-button:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+
+/* ---------- Back row: a text button with arrow and visible label, never an icon-only back button ---------- */
+.fx-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fx-space-sm);
+  min-block-size: var(--fx-size-target);
+  padding-inline: var(--fx-space-sm) var(--fx-space-md);
+  margin-inline-start: calc(var(--fx-space-sm) * -1);
+  border-radius: var(--fx-radius-pill);
+  color: var(--md-sys-color-primary);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: 600;
+  text-decoration: none;
+}
+.fx-back:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+
+/* ---------- App header (logo and app name), full-screen flows only, never on the main sections ---------- */
+.fx-header {
+  display: flex;
+  align-items: center;
+  gap: var(--fx-space-md);
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+.fx-header__logo { inline-size: 3.5rem; block-size: 3.5rem; flex: none; }
+.fx-header__name {
+  font-size: var(--md-sys-typescale-headline-medium-size);
+  line-height: var(--md-sys-typescale-headline-medium-line);
+  font-weight: 700;
+  min-inline-size: 0;
+}
+.fx-logo {
+  inline-size: 3rem;
+  block-size: 3rem;
+  flex: none;
+  /* The mark picks its three colours from --fx-logo-*, see design/brand/app-mark.svg. */
+}
+
+/* ---------- Cards: 14 px, far less round than buttons, so a card never looks like a button ---------- */
+.fx-card {
+  position: relative;
+  padding: var(--fx-card-padding);
+  border-radius: var(--fx-radius-card);
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface);
+}
+.fx-card--tonal { background: var(--md-sys-color-surface-container-high); }
+.fx-card--outlined { background: var(--md-sys-color-surface); border: 1px solid var(--md-sys-color-outline-variant); }
+.fx-card__title { font-size: var(--md-sys-typescale-title-large-size); line-height: var(--md-sys-typescale-title-large-line); }
+.fx-card__text { color: var(--md-sys-color-on-surface-variant); }
+.fx-card__actions { display: flex; flex-wrap: wrap; gap: var(--fx-space-sm); margin-block-start: var(--fx-space-md); }
+
+/* A card that is one tap target: the link stretches over the whole card (at least 56 px). */
+.fx-card--link { min-block-size: var(--fx-size-row); }
+.fx-card--link:hover { background-image: linear-gradient(color-mix(in srgb, currentColor 6%, transparent), color-mix(in srgb, currentColor 6%, transparent)); }
+.fx-card__link { color: inherit; text-decoration: none; }
+.fx-card__link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.fx-card__link:focus-visible { outline: none; }
+.fx-card__link:focus-visible::after { outline: 3px solid var(--md-sys-color-primary); outline-offset: 2px; }
+
+/* Card with a leading icon and one or two lines (an activity row) */
+.fx-row {
+  display: flex;
+  align-items: center;
+  gap: var(--fx-space-md);
+  min-block-size: var(--fx-size-row);
+  padding: var(--fx-space-md);
+}
+.fx-row__icon { color: var(--md-sys-color-on-surface-variant); }
+.fx-row__body { flex: 1; min-inline-size: 0; }
+.fx-row__title { font-weight: 600; }
+.fx-row__detail { color: var(--md-sys-color-on-surface-variant); font-size: var(--md-sys-typescale-body-medium-size); line-height: var(--md-sys-typescale-body-medium-line); }
+.fx-row__chevron { color: var(--md-sys-color-on-surface-variant); }
+
+/* ---------- Notices: icon left, message in body-large, 14 px corners, 24/20 padding, 16 gap ---------- */
+.fx-notice-stack { display: flex; flex-direction: column; gap: var(--fx-space-sm); }
+.fx-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fx-notice-gap);
+  padding: var(--fx-notice-padding-y) var(--fx-notice-padding-x);
+  border-radius: var(--fx-radius-notice);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-surface);
+}
+.fx-notice > .fx-icon { margin-block-start: 0.125rem; }
+.fx-notice__text { flex: 1; min-inline-size: 0; }
+.fx-notice__action { margin-block-start: var(--fx-space-sm); }
+/* Levels: Info (offline, cache age), Caution (safety mode, advisories), Critical (something failed). */
+.fx-notice--caution { background: var(--fx-status-due-container); color: var(--fx-status-due-on); }
+.fx-notice--critical { background: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); }
+.fx-notice--stale { background: var(--fx-status-stale-notice-container); color: var(--fx-status-stale-notice-on); }
+
+/* ---------- Status chip: always icon and text, colour only reinforces ---------- */
+.fx-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fx-space-sm);
+  padding: var(--fx-space-xs) var(--fx-space-md) var(--fx-space-xs) var(--fx-space-sm);
+  border-radius: var(--fx-radius-chip);
+  background: var(--fx-status-stale-container);
+  color: var(--fx-status-stale-on);
+  font-size: var(--md-sys-typescale-label-large-size);
+  line-height: var(--md-sys-typescale-label-large-line);
+  font-weight: 600;
+}
+.fx-status[data-status='due'] { background: var(--fx-status-due-container); color: var(--fx-status-due-on); }
+.fx-status[data-status='done'] { background: var(--fx-status-done-container); color: var(--fx-status-done-on); }
+.fx-status[data-status='overdue'] { background: var(--fx-status-overdue-container); color: var(--fx-status-overdue-on); }
+.fx-status[data-status='stale'] { background: var(--fx-status-stale-container); color: var(--fx-status-stale-on); }
+.fx-status[data-status='pending'] { background: var(--fx-status-pending-container); color: var(--fx-status-pending-on); }
+.fx-status[data-status='inverse'] { background: var(--fx-status-inverse-container); color: var(--fx-status-inverse-on); }
+
+/* ---------- Detail row: label above value, long values wrap at any font size ---------- */
+.fx-detail-list { display: flex; flex-direction: column; gap: var(--fx-space-md); }
+.fx-detail-row dt { color: var(--md-sys-color-on-surface-variant); font-size: var(--md-sys-typescale-body-medium-size); line-height: var(--md-sys-typescale-body-medium-line); }
+.fx-detail-row dd { font-size: var(--md-sys-typescale-body-large-size); }
+
+/* ---------- Form fields: visible label above (required or optional in the text), inline error with icon ---------- */
+.fx-field { display: flex; flex-direction: column; gap: var(--fx-space-xs); }
+.fx-field__label { font-size: var(--md-sys-typescale-label-large-size); line-height: var(--md-sys-typescale-label-large-line); font-weight: 600; }
+.fx-field__control {
+  inline-size: 100%;
+  min-block-size: var(--fx-size-row);
+  padding: var(--fx-space-md);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--fx-radius-field);
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font: inherit;
+  letter-spacing: inherit;
+}
+textarea.fx-field__control { min-block-size: calc(var(--fx-size-row) * 2); resize: vertical; }
+.fx-field__control:focus-visible { outline: 3px solid var(--md-sys-color-primary); outline-offset: 0; border-color: var(--md-sys-color-primary); }
+.fx-field__control[aria-invalid='true'] { border-color: var(--md-sys-color-error); border-width: 2px; }
+.fx-field__hint, .fx-field__counter { color: var(--md-sys-color-on-surface-variant); font-size: var(--md-sys-typescale-body-small-size); line-height: var(--md-sys-typescale-body-small-line); }
+.fx-field__counter { align-self: flex-end; }
+.fx-field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fx-space-sm);
+  color: var(--md-sys-color-error);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line);
+}
+.fx-field__error[hidden] { display: none; }
+
+/* ---------- Switch row: the whole row toggles, at least 56 px, state spoken by the input ---------- */
+.fx-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fx-space-md);
+  min-block-size: var(--fx-size-row);
+  padding-block: var(--fx-space-sm);
+  cursor: pointer;
+}
+.fx-switch-row__title { display: block; font-weight: 600; }
+.fx-switch-row__hint { display: block; color: var(--md-sys-color-on-surface-variant); font-size: var(--md-sys-typescale-body-medium-size); line-height: var(--md-sys-typescale-body-medium-line); }
+.fx-switch {
+  appearance: none;
+  position: relative;
+  flex: none;
+  inline-size: 3.25rem;
+  block-size: 2rem;
+  margin: 0;
+  border: 2px solid var(--md-sys-color-outline);
+  border-radius: var(--fx-radius-pill);
+  background: var(--md-sys-color-surface-container-highest);
+  cursor: pointer;
+  transition: background-color var(--fx-motion-duration-short) var(--fx-motion-easing-effects);
+}
+.fx-switch::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0.25rem;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: var(--fx-radius-pill);
+  background: var(--md-sys-color-outline);
+  transform: translateY(-50%);
+  transition: inset-inline-start var(--fx-motion-duration-medium) var(--fx-motion-easing-spatial),
+    inline-size var(--fx-motion-duration-medium) var(--fx-motion-easing-spatial),
+    block-size var(--fx-motion-duration-medium) var(--fx-motion-easing-spatial);
+}
+.fx-switch:checked { background: var(--md-sys-color-primary); border-color: var(--md-sys-color-primary); }
+/* The on state also shows a check mark, so it is never colour alone. */
+.fx-switch:checked::before {
+  inset-inline-start: 1.5rem;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  background: var(--md-sys-color-on-primary);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.fx-switch:checked::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 1.5rem;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  background: var(--md-sys-color-primary);
+  transform: translateY(-50%) scale(0.6);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.fx-switch:disabled { opacity: 0.38; cursor: not-allowed; }
+
+/* Checkbox and radio rows: 24 px control inside a row of at least 48 px */
+.fx-choice-row { display: flex; align-items: center; gap: var(--fx-space-md); min-block-size: var(--fx-size-target); cursor: pointer; }
+.fx-choice-row input { inline-size: 1.5rem; block-size: 1.5rem; margin: 0; accent-color: var(--md-sys-color-primary); }
+
+/* ---------- Top app bar ---------- */
+.fx-topbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--fx-space-sm);
+  min-block-size: 4rem; /* grows with the text: the title wraps instead of truncating */
+  padding: var(--fx-space-xs) var(--fx-space-sm) var(--fx-space-xs) var(--fx-space-md);
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+}
+.fx-topbar__title { flex: 1; min-inline-size: 0; font-size: var(--md-sys-typescale-title-large-size); line-height: var(--md-sys-typescale-title-large-line); }
+.fx-topbar__actions { display: flex; align-items: center; gap: var(--fx-space-xs); }
+
+/* ---------- Navigation: bottom bar on compact, rail from 600 px. Labels always visible. ---------- */
+.fx-shell { display: grid; min-block-size: 100vh; min-block-size: 100dvh; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: 'main' 'nav'; }
+.fx-shell__main { grid-area: main; min-inline-size: 0; }
+.fx-shell > .fx-nav { grid-area: nav; }
+/* Flows and detail pages hide the bar, like the Trombone app does. */
+.fx-shell[data-nav='hidden'] { grid-template-rows: minmax(0, 1fr); grid-template-areas: 'main'; }
+.fx-shell[data-nav='hidden'] > .fx-nav { display: none; }
+
+.fx-nav {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 10;
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+}
+.fx-nav__list { display: flex; justify-content: space-around; margin: 0; padding: var(--fx-space-sm) var(--fx-space-sm) calc(var(--fx-space-sm) + env(safe-area-inset-bottom, 0px)); list-style: none; }
+.fx-nav__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--fx-space-xs);
+  min-inline-size: 3.5rem;
+  min-block-size: var(--fx-size-target);
+  padding: var(--fx-space-xs) var(--fx-space-sm);
+  color: inherit;
+  font-size: var(--md-sys-typescale-label-medium-size);
+  line-height: var(--md-sys-typescale-label-medium-line);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+.fx-nav__indicator {
+  display: grid;
+  place-items: center;
+  inline-size: 4rem;
+  block-size: 2rem;
+  border-radius: var(--fx-radius-pill);
+  transition: background-color var(--fx-motion-duration-medium) var(--fx-motion-easing-effects);
+}
+.fx-nav__item:hover .fx-nav__indicator { background: color-mix(in srgb, currentColor 8%, transparent); }
+.fx-nav__item[aria-current='page'] { color: var(--md-sys-color-on-surface); }
+.fx-nav__item[aria-current='page'] .fx-nav__indicator { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.fx-badge {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(50% + 0.5rem);
+  min-inline-size: 1.25rem;
+  padding: 0 var(--fx-space-xs);
+  border-radius: var(--fx-radius-pill);
+  background: var(--md-sys-color-error);
+  color: var(--md-sys-color-on-error);
+  font-size: var(--md-sys-typescale-label-small-size);
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+@media (min-width: 600px) {
+  .fx-shell { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-template-areas: 'nav main'; }
+  .fx-shell[data-nav='hidden'] { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'main'; }
+  .fx-nav { inset-block-start: 0; inset-block-end: auto; block-size: 100vh; block-size: 100dvh; inline-size: var(--fx-size-nav-rail); overflow-y: auto; }
+  .fx-nav__list { flex-direction: column; justify-content: flex-start; gap: var(--fx-space-lg); padding-block: var(--fx-space-lg); }
+  .fx-nav__item { inline-size: 100%; }
+}
+
+/* ---------- Page and flow scaffolds ---------- */
+.fx-page { display: flex; flex-direction: column; gap: var(--fx-space-lg); padding: var(--fx-page-padding); max-inline-size: var(--fx-size-page-max); margin-inline: auto; }
+/* Full-screen flow: content scrolls above, the action area is anchored to the bottom and identical on every step,
+   so buttons never move between steps. When the page does not fit it scrolls and the actions follow. */
+.fx-flow { display: flex; flex-direction: column; min-block-size: 100vh; min-block-size: 100dvh; }
+.fx-flow__content { flex: 1; display: flex; flex-direction: column; gap: var(--fx-space-lg); padding: var(--fx-page-padding); inline-size: 100%; max-inline-size: var(--fx-size-reading-max); margin-inline: auto; }
+.fx-flow__actions {
+  position: sticky;
+  inset-block-end: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--fx-space-sm);
+  padding: var(--fx-space-md) var(--fx-page-padding) calc(var(--fx-space-md) + env(safe-area-inset-bottom, 0px));
+  background: var(--md-sys-color-surface);
+  inline-size: 100%;
+  max-inline-size: var(--fx-size-reading-max);
+  margin-inline: auto;
+}
+
+/* ---------- Activity list (month header, day label left of the cards) ---------- */
+.fx-activity__month { font-size: var(--md-sys-typescale-title-large-size); line-height: var(--md-sys-typescale-title-large-line); padding-block: var(--fx-space-md) var(--fx-space-sm); }
+.fx-activity__day { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: var(--fx-space-sm) var(--fx-space-md); align-items: start; padding-block: var(--fx-space-xs); }
+.fx-activity__label { display: flex; flex-direction: column; align-items: center; color: var(--md-sys-color-on-surface-variant); }
+.fx-activity__weekday { font-size: var(--md-sys-typescale-label-large-size); }
+.fx-activity__number { font-size: var(--md-sys-typescale-headline-small-size); line-height: var(--md-sys-typescale-headline-small-line); }
+/* Today: filled circle plus the word in the spoken text, not colour alone. */
+.fx-activity__label[data-today='true'] .fx-activity__number { display: grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; border-radius: var(--fx-radius-pill); background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
+.fx-activity__cards { display: flex; flex-direction: column; gap: var(--fx-space-xs); }
+
+/* ---------- Dialog: stacked full-width actions of at least 48 px ---------- */
+.fx-dialog {
+  inline-size: calc(100vw - 3rem);
+  max-inline-size: 35rem;
+  max-block-size: calc(100dvh - 3rem);
+  padding: var(--fx-space-lg);
+  border: 0;
+  border-radius: var(--fx-radius-dialog);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  overflow-y: auto; /* the content scrolls, it never clips at large font sizes */
+}
+.fx-dialog::backdrop { background: color-mix(in srgb, var(--md-sys-color-scrim) 32%, transparent); }
+.fx-dialog__title { font-size: var(--md-sys-typescale-headline-small-size); line-height: var(--md-sys-typescale-headline-small-line); margin-block-end: var(--fx-space-md); }
+.fx-dialog__actions { display: flex; flex-direction: column; gap: var(--fx-space-sm); margin-block-start: var(--fx-space-lg); }
+
+/* ---------- Empty state: illustration (decorative) with the text centred below, text carries the meaning ---------- */
+.fx-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--fx-space-lg); min-block-size: 50vh; padding: var(--fx-space-lg); text-align: center; }
+.fx-empty__art { inline-size: min(100%, 20rem); color: var(--md-sys-color-primary); }
+.fx-empty__art .fx-icon { inline-size: 5rem; block-size: 5rem; }
+.fx-empty__text { max-inline-size: 30rem; }
+
+/* ---------- Action feedback line (idle, pending, saved on device, confirmed, failed) ---------- */
+.fx-action-note { display: flex; align-items: center; gap: var(--fx-space-sm); min-block-size: 1.5rem; font-size: var(--md-sys-typescale-body-medium-size); }
+.fx-action-note[hidden] { display: none; }

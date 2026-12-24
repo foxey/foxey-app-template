@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F5FBF8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1513" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="design/brand/app-mark.svg" type="image/svg+xml">
+  <script src="design/js/theme-init.js"></script>
+  <link rel="stylesheet" href="design/css/design.css">
+  <link rel="stylesheet" href="css/site.css">
+  <title>{{APP_NAME}}</title>
+</head>
+<body>
+  <a class="fx-skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="fx-container site-header__inner">
+      <a class="fx-header" href="index.html">
+        <svg class="fx-header__logo" viewBox="0 0 56 56" aria-hidden="true"><use href="design/icons/sprite.svg#mark"/></svg>
+        <span class="fx-header__name">{{APP_NAME}}</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="site-nav" role="list">
+          <li><a class="fx-button fx-button--text" href="index.html" aria-current="page">Home</a></li>
+          <li><a class="fx-button fx-button--text" href="about.html">About</a></li>
+          <li><a class="fx-button fx-button--text" href="contact.html">Contact</a></li>
+          <li><button class="fx-button fx-button--outlined" type="button" id="theme-toggle"><svg class="fx-icon" aria-hidden="true"><use href="design/icons/sprite.svg#icon-dark-mode"/></svg><span>Theme: System</span></button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="fx-container fx-stack fx-stack--lg">
+        <h1 class="fx-type-display-small">{{APP_DESCRIPTION}}</h1>
+        <p class="fx-type-body-large fx-reading">Say what the site does in one or two plain sentences. Facts and a clear next step beat slogans.</p>
+        <div class="fx-cluster">
+          <a class="fx-button fx-button--lg" href="contact.html"><svg class="fx-icon" aria-hidden="true"><use href="design/icons/sprite.svg#icon-mail"/></svg>Get in touch</a>
+          <a class="fx-button fx-button--lg fx-button--tonal" href="about.html">Learn more</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="fx-container fx-stack fx-stack--lg section" aria-labelledby="features">
+      <h2 id="features">What you get</h2>
+      <div class="fx-grid">
+        <article class="fx-card fx-card--link">
+          <svg class="fx-icon" aria-hidden="true"><use href="design/icons/sprite.svg#icon-check-circle"/></svg>
+          <h3 class="fx-card__title"><a class="fx-card__link" href="about.html">Plain and honest</a></h3>
+          <p class="fx-card__text">The whole card is one tap target of at least 56 px.</p>
+        </article>
+        <article class="fx-card fx-card--link">
+          <svg class="fx-icon" aria-hidden="true"><use href="design/icons/sprite.svg#icon-update"/></svg>
+          <h3 class="fx-card__title"><a class="fx-card__link" href="about.html">Clear about data age</a></h3>
+          <p class="fx-card__text">Stale or unsent data is always labelled as such.</p>
+        </article>
+        <article class="fx-card fx-card--link">
+          <svg class="fx-icon" aria-hidden="true"><use href="design/icons/sprite.svg#icon-person"/></svg>
+          <h3 class="fx-card__title"><a class="fx-card__link" href="contact.html">Easy for everyone</a></h3>
+          <p class="fx-card__text">Large targets, high contrast, text that reflows at 200%.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="fx-container section" aria-label="Notice">
+      <div class="fx-notice" role="note">
+        <svg class="fx-icon" aria-hidden="true"><use href="design/icons/sprite.svg#icon-info"/></svg>
+        <p class="fx-notice__text">Notices state a fact and offer an action. They do not give orders.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="fx-container fx-cluster">
+      <p>&copy; {{YEAR}} {{APP_NAME}}</p>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+  <script type="module" src="js/site.js"></script>
+</body>
+</html>

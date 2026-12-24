@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" width="512" height="512">
+  <!-- PLACEHOLDER app icon: the launcher/PWA tile, fixed colours like the Trombone launcher icon (tile #006A61,
+       fill #BEECE3, accent #4DCCBD, lines #0F1513). It has no dark variant. The mark sits inside the 66% safe zone
+       so it survives maskable cropping. Replace together with app-mark.svg. -->
+  <rect width="112" height="112" fill="#006A61"/>
+  <g transform="translate(23 23) scale(1.2)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M8 6 L22 17 L34 17 L48 6 L52 30 L28 52 L4 30 Z" fill="#BEECE3" stroke="#0F1513" stroke-width="1.5"/>
+    <path d="M16 33 L40 33 L28 52 Z" fill="#4DCCBD" stroke="#0F1513" stroke-width="1.5"/>
+    <circle cx="19" cy="26" r="2" fill="#0F1513"/>
+    <circle cx="37" cy="26" r="2" fill="#0F1513"/>
+    <path d="M26 46 L28 49 L30 46 Z" fill="#0F1513"/>
+  </g>
+</svg>

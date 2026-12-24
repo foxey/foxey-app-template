@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F5FBF8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1513" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="design/brand/app-mark.svg" type="image/svg+xml">
+  <script src="design/js/theme-init.js"></script>
+  <link rel="stylesheet" href="design/css/design.css">
+  <link rel="stylesheet" href="css/site.css">
+  <title>Page not found - {{APP_NAME}}</title>
+</head>
+<body>
+  <a class="fx-skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="fx-container site-header__inner">
+      <a class="fx-header" href="index.html">
+        <svg class="fx-header__logo" viewBox="0 0 56 56" aria-hidden="true"><use href="design/icons/sprite.svg#mark"/></svg>
+        <span class="fx-header__name">{{APP_NAME}}</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="site-nav" role="list">
+          <li><a class="fx-button fx-button--text" href="index.html">Home</a></li>
+          <li><a class="fx-button fx-button--text" href="about.html">About</a></li>
+          <li><a class="fx-button fx-button--text" href="contact.html">Contact</a></li>
+          <li><button class="fx-button fx-button--outlined" type="button" id="theme-toggle"><svg class="fx-icon" aria-hidden="true"><use href="design/icons/sprite.svg#icon-dark-mode"/></svg><span>Theme: System</span></button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="fx-container section">
+    <div class="fx-empty">
+      <div class="fx-empty__art"><svg class="fx-icon" aria-hidden="true"><use href="design/icons/sprite.svg#icon-search"/></svg></div>
+      <h1 class="fx-type-headline-small">Page not found</h1>
+      <p class="fx-empty__text">This page does not exist.</p>
+      <a class="fx-button" href="index.html"><svg class="fx-icon" aria-hidden="true"><use href="design/icons/sprite.svg#icon-home"/></svg>Home</a>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="fx-container fx-cluster">
+      <p>&copy; {{YEAR}} {{APP_NAME}}</p>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+  <script type="module" src="js/site.js"></script>
+</body>
+</html>

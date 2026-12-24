@@ -1,0 +1,4 @@
+.app-notices { padding: var(--fx-page-padding) var(--fx-page-padding) 0; }
+.app-notices:empty { display: none; }
+#main { outline: none; }
+.app-hub { display: flex; flex-direction: column; gap: var(--fx-space-sm); }

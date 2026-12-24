@@ -1,0 +1,9 @@
+/* Site layout only. Colours, type and components come from design/. */
+.site-header { background: var(--md-sys-color-surface); }
+.site-header__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fx-space-sm) var(--fx-space-lg); padding-block: var(--fx-space-md); }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-xs); margin: 0; padding: 0; list-style: none; }
+.site-nav .fx-button[aria-current='page'] { background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.hero { padding-block: var(--fx-space-xxl); background: var(--md-sys-color-surface-container-low); }
+.section { padding-block: var(--fx-space-xl); }
+.site-footer { padding-block: var(--fx-space-lg); background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface-variant); }
+.site-footer a { color: var(--md-sys-color-primary); }

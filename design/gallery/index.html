@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Foxey design gallery</title>
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/design.css">
+  <link rel="icon" href="../brand/app-mark.svg" type="image/svg+xml">
+  <style>
+    /* Gallery-only layout. Components themselves live in design/css. */
+    .g-section { display: flex; flex-direction: column; gap: var(--fx-space-md); padding-block: var(--fx-space-lg); border-block-end: 1px solid var(--md-sys-color-outline-variant); }
+    .g-swatches { display: grid; gap: var(--fx-space-sm); grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+    .g-swatch { border-radius: var(--fx-radius-card); border: 1px solid var(--md-sys-color-outline-variant); overflow: hidden; font-size: var(--md-sys-typescale-body-small-size); }
+    .g-swatch__chip { block-size: 3rem; }
+    .g-swatch__name { padding: var(--fx-space-xs) var(--fx-space-sm); }
+    .g-swatch__name code { display: block; color: var(--md-sys-color-on-surface-variant); }
+    .g-space { display: flex; align-items: center; gap: var(--fx-space-md); }
+    .g-space__bar { block-size: 1rem; background: var(--md-sys-color-primary); border-radius: var(--fx-radius-pill); }
+    .g-shape { display: grid; place-items: center; inline-size: 7rem; block-size: 5rem; background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-surface); font-size: var(--md-sys-typescale-label-medium-size); }
+    .g-toolbar { position: sticky; inset-block-start: 0; z-index: 20; background: var(--md-sys-color-surface); padding-block: var(--fx-space-sm); }
+  </style>
+</head>
+<body>
+  <a class="fx-skip-link" href="#main">Skip to content</a>
+
+  <header class="g-toolbar">
+    <div class="fx-container fx-stack fx-stack--sm">
+      <div class="fx-cluster" style="justify-content: space-between">
+        <a class="fx-header" href="./" aria-label="Foxey design gallery">
+          <svg class="fx-header__logo" viewBox="0 0 56 56" aria-hidden="true"><use href="../icons/sprite.svg#mark"/></svg>
+          <span class="fx-header__name">Foxey design</span>
+        </a>
+      </div>
+      <div class="fx-cluster">
+        <label class="fx-switch-row" style="min-block-size:3rem">
+          <span class="fx-switch-row__title">Dark</span>
+          <input class="fx-switch" type="checkbox" role="switch" id="g-dark">
+        </label>
+        <label class="fx-switch-row" style="min-block-size:3rem">
+          <span class="fx-switch-row__title">Offline</span>
+          <input class="fx-switch" type="checkbox" role="switch" id="g-offline">
+        </label>
+        <label class="fx-field" style="flex-direction:row;align-items:center;gap:.5rem">
+          <span class="fx-field__label">Font size</span>
+          <select class="fx-field__control" id="g-scale" style="inline-size:auto;min-block-size:3rem">
+            <option value="100">100%</option>
+            <option value="130">130%</option>
+            <option value="200">200%</option>
+          </select>
+        </label>
+      </div>
+      <div id="g-offline-notice" hidden>
+        <div class="fx-notice" role="status">
+          <svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-cloud-off"/></svg>
+          <p class="fx-notice__text">Offline. Showing data saved on this device.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="fx-container">
+    <section class="g-section" aria-labelledby="h-color">
+      <h2 id="h-color">Color roles</h2>
+      <p class="fx-card__text">Always use the roles, never a hex value. Values below are read from the active theme.</p>
+      <div class="g-swatches" id="g-swatches"></div>
+    </section>
+
+    <section class="g-section" aria-labelledby="h-status">
+      <h2 id="h-status">Status</h2>
+      <p class="fx-card__text">Every status has an icon and a text label. Colour only reinforces.</p>
+      <div class="fx-cluster">
+        <span class="fx-status" data-status="due"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-schedule"/></svg>Due</span>
+        <span class="fx-status" data-status="done"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-check-circle"/></svg>Done</span>
+        <span class="fx-status" data-status="overdue"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-warning"/></svg>Overdue</span>
+        <span class="fx-status" data-status="stale"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-history"/></svg>Data from 3 days ago</span>
+        <span class="fx-status" data-status="pending"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-sync"/></svg>Saved on this device, not sent</span>
+        <span class="fx-status" data-status="inverse"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-hourglass-top"/></svg>In progress</span>
+      </div>
+    </section>
+
+    <section class="g-section" aria-labelledby="h-type">
+      <h2 id="h-type">Typography (Figtree, Material 3 scale)</h2>
+      <div id="g-type" class="fx-stack fx-stack--sm"></div>
+    </section>
+
+    <section class="g-section" aria-labelledby="h-shape">
+      <h2 id="h-shape">Shape and spacing</h2>
+      <div class="fx-cluster">
+        <div class="g-shape" style="border-radius: var(--fx-radius-card)">card 14</div>
+        <div class="g-shape" style="border-radius: var(--fx-radius-chip)">chip 8</div>
+        <div class="g-shape" style="border-radius: var(--fx-radius-dialog)">dialog 28</div>
+        <div class="g-shape" style="border-radius: var(--fx-radius-pill)">pill</div>
+      </div>
+      <div id="g-spacing" class="fx-stack fx-stack--sm"></div>
+    </section>
+
+    <section class="g-section" aria-labelledby="h-buttons">
+      <h2 id="h-buttons">Buttons</h2>
+      <div class="fx-cluster">
+        <button class="fx-button" type="button"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-check"/></svg>Primary</button>
+        <button class="fx-button fx-button--tonal" type="button"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-edit"/></svg>Tonal</button>
+        <button class="fx-button fx-button--outlined" type="button"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-refresh"/></svg>Outlined</button>
+        <button class="fx-button fx-button--text" type="button">Text</button>
+        <button class="fx-button fx-button--danger" type="button"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-delete"/></svg>Remove</button>
+        <button class="fx-button" type="button" disabled><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-send"/></svg>Inactive</button>
+        <button class="fx-button" type="button" aria-busy="true"><span class="fx-loading" aria-hidden="true"></span>Sending</button>
+      </div>
+      <button class="fx-button fx-button--lg fx-button--block" type="button">Large, full width</button>
+      <a class="fx-back" href="#main"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-arrow-back"/></svg>Back</a>
+      <p class="fx-card__text">App-bar actions are the one place an icon can stand alone (label and tooltip carry the meaning):</p>
+      <div class="fx-cluster">
+        <button class="fx-icon-button" type="button" aria-label="Choose date" title="Choose date"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-calendar-today"/></svg></button>
+        <button class="fx-icon-button" type="button" aria-label="More" title="More"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-more-horiz"/></svg></button>
+      </div>
+    </section>
+
+    <section class="g-section" aria-labelledby="h-action">
+      <h2 id="h-action">Action feedback</h2>
+      <p class="fx-card__text">Idle, pending, then confirmed. Choose the outcome of the next press.</p>
+      <div class="fx-cluster">
+        <label class="fx-field" style="flex-direction:row;align-items:center;gap:.5rem">
+          <span class="fx-field__label">Next outcome</span>
+          <select class="fx-field__control" id="g-outcome" style="inline-size:auto;min-block-size:3rem">
+            <option value="confirmed">Confirmed</option>
+            <option value="saved">Saved on this device</option>
+            <option value="failed">Failed</option>
+          </select>
+        </label>
+      </div>
+      <div class="fx-card fx-stack">
+        <h3 class="fx-card__title">Today's task</h3>
+        <p class="fx-card__text" id="g-action-text">Not done yet.</p>
+        <button class="fx-button fx-button--lg" type="button" id="g-action"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-check"/></svg><span>Mark as done</span></button>
+        <p class="fx-action-note" id="g-action-note" hidden></p>
+      </div>
+    </section>
+
+    <section class="g-section" aria-labelledby="h-notice">
+      <h2 id="h-notice">Notices</h2>
+      <div class="fx-notice-stack">
+        <div class="fx-notice" role="status"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-info"/></svg><p class="fx-notice__text">Info: offline, cache age, sync pending. Not dismissable.</p></div>
+        <div class="fx-notice fx-notice--caution" role="status"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-warning"/></svg><p class="fx-notice__text">Caution: a reduced mode or an advisory.</p></div>
+        <div class="fx-notice fx-notice--critical" role="alert"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-error"/></svg><p class="fx-notice__text">Critical: something failed and needs attention.</p></div>
+        <div class="fx-notice fx-notice--stale" role="status"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-history"/></svg><p class="fx-notice__text">Data older than 48 hours.</p></div>
+      </div>
+    </section>
+
+    <section class="g-section" aria-labelledby="h-cards">
+      <h2 id="h-cards">Cards and rows</h2>
+      <div class="fx-grid">
+        <article class="fx-card">
+          <h3 class="fx-card__title">Plain card</h3>
+          <p class="fx-card__text">14 px corners, 24 px padding. Actions sit inside the card.</p>
+          <div class="fx-card__actions"><button class="fx-button fx-button--tonal" type="button">Action</button></div>
+        </article>
+        <article class="fx-card fx-card--tonal"><h3 class="fx-card__title">Tonal card</h3><p class="fx-card__text">Higher surface container.</p></article>
+        <article class="fx-card fx-card--outlined"><h3 class="fx-card__title">Outlined card</h3><p class="fx-card__text">Outline variant border.</p></article>
+      </div>
+      <div class="fx-stack fx-stack--sm">
+        <div class="fx-card fx-card--link fx-row">
+          <svg class="fx-icon fx-row__icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-medication"/></svg>
+          <div class="fx-row__body">
+            <a class="fx-card__link fx-row__title" href="#main">Row that is one tap target</a>
+            <p class="fx-row__detail">Second line with one detail</p>
+          </div>
+          <svg class="fx-icon fx-row__chevron" aria-hidden="true"><use href="../icons/sprite.svg#icon-chevron-right"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="g-section" aria-labelledby="h-activity">
+      <h2 id="h-activity">Activity list</h2>
+      <div>
+        <h3 class="fx-activity__month">November 2026</h3>
+        <div class="fx-activity__day">
+          <div class="fx-activity__label"><span class="fx-activity__weekday">Mon</span><span class="fx-activity__number">23</span></div>
+          <div class="fx-activity__cards">
+            <div class="fx-card fx-card--link fx-row"><svg class="fx-icon fx-row__icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-medication"/></svg><div class="fx-row__body"><a class="fx-card__link fx-row__title" href="#main">First thing of the day</a><p class="fx-row__detail"><span class="fx-status" data-status="done"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-check-circle"/></svg>Done</span></p></div></div>
+            <div class="fx-card fx-card--link fx-row"><svg class="fx-icon fx-row__icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-event"/></svg><div class="fx-row__body"><a class="fx-card__link fx-row__title" href="#main">Second thing</a><p class="fx-row__detail">10:30</p></div></div>
+          </div>
+        </div>
+        <div class="fx-activity__day">
+          <div class="fx-activity__label" data-today="true"><span class="fx-activity__weekday">Tue</span><span class="fx-activity__number">24<span class="fx-sr-only"> today</span></span></div>
+          <div class="fx-activity__cards">
+            <div class="fx-card fx-card--link fx-row"><svg class="fx-icon fx-row__icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-forum"/></svg><div class="fx-row__body"><a class="fx-card__link fx-row__title" href="#main">Today's item</a><p class="fx-row__detail">Never colour alone: the day also says "today"</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="g-section" aria-labelledby="h-fields">
+      <h2 id="h-fields">Form fields</h2>
+      <div class="fx-grid">
+        <div class="fx-field">
+          <label class="fx-field__label" for="f-name">Name (required)</label>
+          <input class="fx-field__control" id="f-name" type="text" autocomplete="name">
+          <p class="fx-field__hint">Helper text sits under the field.</p>
+        </div>
+        <div class="fx-field">
+          <label class="fx-field__label" for="f-err">Value (required)</label>
+          <input class="fx-field__control" id="f-err" type="text" value="abc" aria-invalid="true" aria-describedby="f-err-msg">
+          <p class="fx-field__error" id="f-err-msg" role="alert"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-error"/></svg>Enter a valid number.</p>
+        </div>
+        <div class="fx-field">
+          <label class="fx-field__label" for="f-msg">Message (optional)</label>
+          <textarea class="fx-field__control" id="f-msg" rows="3" maxlength="2000"></textarea>
+          <p class="fx-field__counter" aria-live="polite">0 of 2000</p>
+        </div>
+      </div>
+      <div class="fx-stack fx-stack--sm">
+        <label class="fx-switch-row"><span><span class="fx-switch-row__title">Notifications</span><span class="fx-switch-row__hint">The whole row toggles. State is spoken.</span></span><input class="fx-switch" type="checkbox" role="switch" checked></label>
+        <label class="fx-switch-row"><span><span class="fx-switch-row__title">Haptics</span></span><input class="fx-switch" type="checkbox" role="switch"></label>
+        <label class="fx-choice-row"><input type="checkbox"> A checkbox is for multiple choice</label>
+        <label class="fx-choice-row"><input type="radio" name="g-radio" checked> A radio is for one of a few</label>
+      </div>
+      <dl class="fx-detail-list">
+        <div class="fx-detail-row"><dt>Label above value</dt><dd>Long values wrap at 200% font size and are never truncated, even when they are a very long address or description.</dd></div>
+        <div class="fx-detail-row"><dt>Another fact</dt><dd>Only facts that exist are shown. A missing fact has no row.</dd></div>
+      </dl>
+    </section>
+
+    <section class="g-section" aria-labelledby="h-dialog">
+      <h2 id="h-dialog">Dialog</h2>
+      <div><button class="fx-button fx-button--outlined" type="button" id="g-open-dialog">Open dialog</button></div>
+      <dialog class="fx-dialog" id="g-dialog" aria-labelledby="g-dialog-title">
+        <h3 class="fx-dialog__title" id="g-dialog-title">Mark as done afterwards?</h3>
+        <p>Actions are stacked at full width, safest first, each with icon and visible label. A tap outside or Escape is Cancel.</p>
+        <div class="fx-dialog__actions">
+          <button class="fx-button" type="button" data-close><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-forum"/></svg>Contact</button>
+          <button class="fx-button fx-button--outlined" type="button" data-close><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-check-circle"/></svg>Yes, mark as done</button>
+          <button class="fx-button fx-button--text" type="button" data-close><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-close"/></svg>Cancel</button>
+        </div>
+      </dialog>
+    </section>
+
+    <section class="g-section" aria-labelledby="h-empty">
+      <h2 id="h-empty">Empty state</h2>
+      <div class="fx-empty" style="min-block-size:16rem">
+        <div class="fx-empty__art"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-search"/></svg></div>
+        <p class="fx-empty__text">No activities. The text carries the meaning, the picture is decoration.</p>
+      </div>
+    </section>
+
+    <section class="g-section" aria-labelledby="h-nav">
+      <h2 id="h-nav">Navigation</h2>
+      <p class="fx-card__text">Bottom bar on compact windows, rail from 600 px. Labels always visible. See <code>templates/webapp</code> for the live shell.</p>
+      <nav class="fx-nav" aria-label="Example" style="position:static;border-radius:var(--fx-radius-card)">
+        <ul class="fx-nav__list" role="list" style="padding-block:.5rem">
+          <li><a class="fx-nav__item" href="#main" aria-current="page"><span class="fx-nav__indicator"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-home-fill"/></svg></span>Today</a></li>
+          <li><a class="fx-nav__item" href="#main"><span class="fx-nav__indicator"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-calendar-today"/></svg></span>Calendar</a></li>
+          <li><a class="fx-nav__item" href="#main"><span class="fx-nav__indicator"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-forum"/></svg></span><span class="fx-badge" aria-hidden="true">3</span>Contact<span class="fx-sr-only">, 3 unread</span></a></li>
+          <li><a class="fx-nav__item" href="#main"><span class="fx-nav__indicator"><svg class="fx-icon" aria-hidden="true"><use href="../icons/sprite.svg#icon-more-horiz"/></svg></span>More</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <section class="g-section" aria-labelledby="h-loading" style="border:0">
+      <h2 id="h-loading">Loading</h2>
+      <p role="status" class="fx-cluster"><span class="fx-loading" aria-hidden="true"></span> Loading</p>
+    </section>
+  </main>
+
+  <script type="module" src="gallery.js"></script>
+</body>
+</html>

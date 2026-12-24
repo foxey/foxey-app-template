@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" width="56" height="56">
+  <!--
+    PLACEHOLDER app mark (a simple fox head). Replace it with your app's own mark, but keep the rule from the
+    design language: the mark is drawn in three theme roles and never recoloured elsewhere.
+      fill   --fx-logo-fill   (secondaryContainer in light, inversePrimary in dark)
+      accent --fx-logo-accent (primaryContainer)
+      line   --fx-logo-line   (onBackground, so dark mode gets a light outline)
+    The fallbacks after each comma are the light values, so the file also renders as a stand-alone image.
+    Use it through the sprite: <svg><use href="design/icons/sprite.svg#mark"/></svg> (npm run build:icons) so the variables are inherited.
+    The Trombone logo itself is not part of this template.
+  -->
+  <g id="mark" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M8 6 L22 17 L34 17 L48 6 L52 30 L28 52 L4 30 Z"
+          style="fill:var(--fx-logo-fill,#BEECE3);stroke:var(--fx-logo-line,#171D1C);stroke-width:1.5"/>
+    <path d="M16 33 L40 33 L28 52 Z"
+          style="fill:var(--fx-logo-accent,#4DCCBD);stroke:var(--fx-logo-line,#171D1C);stroke-width:1.5"/>
+    <circle cx="19" cy="26" r="2" style="fill:var(--fx-logo-line,#171D1C)"/>
+    <circle cx="37" cy="26" r="2" style="fill:var(--fx-logo-line,#171D1C)"/>
+    <path d="M26 46 L28 49 L30 46 Z" style="fill:var(--fx-logo-line,#171D1C)"/>
+  </g>
+</svg>

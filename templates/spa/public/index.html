@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F5FBF8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1513" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="{{APP_DESCRIPTION}}">
+  <title>{{APP_NAME}}</title>
+  <link rel="icon" href="design/brand/app-mark.svg" type="image/svg+xml">
+  <script src="design/js/theme-init.js"></script>
+  <link rel="stylesheet" href="design/css/design.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="fx-skip-link" href="#main">Skip to content</a>
+  <header class="app-header">
+    <div class="fx-container app-header__inner">
+      <a class="fx-header" href="#/">
+        <svg class="fx-header__logo" viewBox="0 0 56 56" aria-hidden="true"><use href="design/icons/sprite.svg#mark"/></svg>
+        <span class="fx-header__name">{{APP_NAME}}</span>
+      </a>
+      <nav aria-label="Main"><ul class="app-nav" id="nav" role="list"></ul></nav>
+    </div>
+  </header>
+  <div class="fx-container" id="notices"></div>
+  <main id="main" class="fx-container app-main" tabindex="-1"></main>
+  <noscript><p class="fx-container">This app needs JavaScript.</p></noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
