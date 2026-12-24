@@ -1,7 +1,7 @@
 # foxey-app-template
 
 Starter templates for websites, single-page apps and installable web apps that look and behave like the
-[Trombone](../org.fokke.trombone) Android app: the same teal and purple Material 3 palette (light and dark), the
+Trombone Android app: the same teal and purple Material 3 palette (light and dark), the
 Figtree typeface, the same shapes, spacing, status colours, notices, navigation and accessibility rules.
 
 No framework, no build step, no runtime dependencies. Plain HTML, CSS custom properties and ES modules. Node 20+ is
@@ -52,9 +52,9 @@ To add an icon, download its SVG from Material Symbols Rounded into `design/icon
 
 ## Where the values come from
 
-Palette, shapes and spacing: `TromboneTheme.kt`, `TromboneShapes.kt`, `TromboneDimens.kt` and `StatusColors.kt` in the
-Trombone repository. Rules: its `design-language` and `product` steering files, reduced to what applies to any app.
-Medical, dose and backend rules are left out on purpose, and nothing from the private specs is copied.
+The palette, shapes, spacing and status colours are the ones the Trombone Android app uses, and the rules in
+`docs/design-language.md` are its design rules, reduced to what applies to any app. Medical, dose and backend rules
+are left out on purpose.
 
 ## Licences
 
