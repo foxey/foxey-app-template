@@ -43,7 +43,7 @@ To add an icon, download its SVG from Material Symbols Rounded into `design/icon
 
 ## Placeholders to replace in every app
 
-- `design/brand/`: two placeholder marks, a fox seen from the front (`app-mark.svg`, the default) and a leaping fox
+- `design/brand/`: two placeholder marks, a fox seen from the front (`app-mark.svg`, the default) and a pouncing fox
   seen from the side (`app-mark-side.svg`, `npm run create -- ... --logo side`), each with an app icon (SVG and
   192/512 PNG). The Trombone logo is not included. Keep the rule that a mark is drawn in three theme roles
   (`--fx-logo-fill`, `-accent`, `-line`). Re-render the PNGs from the `app-icon*.svg` when you change a mark.
