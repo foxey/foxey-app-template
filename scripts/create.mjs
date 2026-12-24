@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Scaffolds a new app from a template.
-//   node scripts/create.mjs <website|spa|webapp> <target-dir> --name "My App" [--description "One line."]
+//   node scripts/create.mjs <website|spa|webapp> <target-dir> --name "My App" [--description "One line."] [--logo front|side]
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -39,7 +39,8 @@ function walk(dir) {
   });
 }
 
-export function createApp({ template, target, name, description = 'A small, accessible app.' }) {
+export function createApp({ template, target, name, description = 'A small, accessible app.', logo = 'front' }) {
+  if (!['front', 'side'].includes(logo)) throw new Error('--logo must be front or side');
   if (!TEMPLATES.includes(template)) throw new Error(`Template must be one of: ${TEMPLATES.join(', ')}`);
   validateName(name);
   validateDescription(description);
@@ -51,10 +52,20 @@ export function createApp({ template, target, name, description = 'A small, acce
   cpSync(join(repo, 'templates', template, 'public'), pub, { recursive: true });
   cpSync(join(repo, 'design'), join(pub, 'design'), { recursive: true });
   cpSync(join(repo, 'LICENSES'), join(out, 'LICENSES'), { recursive: true });
+  cpSync(join(repo, 'LICENSE'), join(out, 'LICENSE'));
   mkdirSync(join(out, 'docs'));
   cpSync(join(repo, 'docs/design-language.md'), join(out, 'docs/design-language.md'));
   mkdirSync(join(out, 'scripts'));
   cpSync(join(repo, 'scripts/dev-server.mjs'), join(out, 'scripts/dev-server.mjs'));
+
+  if (logo === 'side') {
+    // The side-view fox: point every page at its symbol and use its app icons for the manifest and touch icon.
+    for (const size of [192, 512]) cpSync(join(pub, `design/brand/app-icon-side-${size}.png`), join(pub, `design/brand/app-icon-${size}.png`));
+    for (const file of walk(pub)) {
+      if (file.startsWith(join(pub, 'design')) || !TEXT.has(extname(file))) continue;
+      writeFileSync(file, readFileSync(file, 'utf8').replaceAll('sprite.svg#mark"', 'sprite.svg#mark-side"'));
+    }
+  }
 
   const slug = slugify(name);
   const vars = { APP_NAME: name, APP_SLUG: slug, APP_DESCRIPTION: description, YEAR: String(new Date().getFullYear()) };
@@ -66,7 +77,7 @@ export function createApp({ template, target, name, description = 'A small, acce
 
   writeFileSync(
     join(out, 'package.json'),
-    JSON.stringify({ name: slug, version: '0.1.0', private: true, type: 'module', scripts: { dev: 'node scripts/dev-server.mjs --root public' } }, null, 2) + '\n',
+    JSON.stringify({ name: slug, version: '0.1.0', private: true, license: 'GPL-3.0-or-later', type: 'module', scripts: { dev: 'node scripts/dev-server.mjs --root public' } }, null, 2) + '\n',
   );
   writeFileSync(join(out, '.gitignore'), 'node_modules/\n.DS_Store\n');
   writeFileSync(
@@ -86,6 +97,7 @@ function parse(argv) {
   for (let i = 0; i < rest.length; i++) {
     if (rest[i] === '--name') opts.name = rest[++i];
     else if (rest[i] === '--description') opts.description = rest[++i];
+    else if (rest[i] === '--logo') opts.logo = rest[++i];
   }
   return opts;
 }
@@ -94,7 +106,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   try {
     const opts = parse(process.argv.slice(2));
     if (!opts.template || !opts.target || !opts.name) {
-      console.error('Usage: node scripts/create.mjs <website|spa|webapp> <target-dir> --name "My App" [--description "..."]');
+      console.error('Usage: node scripts/create.mjs <website|spa|webapp> <target-dir> --name "My App" [--description "..."] [--logo front|side]');
       process.exit(2);
     }
     const { out } = createApp(opts);

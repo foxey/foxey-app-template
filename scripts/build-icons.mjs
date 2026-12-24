@@ -21,11 +21,14 @@ export function buildSprite() {
     const id = `icon-${f.replace(/\.svg$/, '').replaceAll('_', '-')}`;
     return `<symbol id="${id}" viewBox="${viewBox}">${paths}</symbol>`;
   });
-  // The app mark (design/brand/app-mark.svg) goes in as <symbol id="mark">, so one sprite serves icons and logo.
-  const mark = readFileSync(join(root, 'design/brand/app-mark.svg'), 'utf8');
-  const inner = /<g id="mark"[^>]*>([\s\S]*?)<\/g>\s*<\/svg>/.exec(mark)?.[1];
-  if (!inner) throw new Error('design/brand/app-mark.svg needs a <g id="mark"> as its last element');
-  symbols.push(`<symbol id="mark" viewBox="0 0 56 56" stroke-linejoin="round" stroke-linecap="round">${inner.replace(/\s*\n\s*/g, ' ')}</symbol>`);
+  // The app marks (design/brand/app-mark*.svg) go in as <symbol id="mark"> and <symbol id="mark-side">, taken from the
+  // id of the <g> in each file, so one sprite serves icons and logos.
+  for (const f of readdirSync(join(root, 'design/brand')).filter((n) => /^app-mark.*\.svg$/.test(n)).sort()) {
+    const mark = readFileSync(join(root, 'design/brand', f), 'utf8');
+    const m = /<g id="([a-z-]+)"[^>]*>([\s\S]*?)<\/g>\s*<\/svg>/.exec(mark);
+    if (!m) throw new Error(`design/brand/${f} needs a <g id="..."> as its last element`);
+    symbols.push(`<symbol id="${m[1]}" viewBox="0 0 56 56" stroke-linejoin="round" stroke-linecap="round">${m[2].replace(/\s*\n\s*/g, ' ')}</symbol>`);
+  }
   return `<svg xmlns="http://www.w3.org/2000/svg">\n${symbols.join('\n')}\n</svg>\n`;
 }
 

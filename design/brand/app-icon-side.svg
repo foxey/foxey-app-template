@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" width="512" height="512">
+  <!-- PLACEHOLDER app icon for the side-view mark, same tile and fixed colours as app-icon.svg. -->
+  <rect width="112" height="112" fill="#006A61"/>
+  <g transform="translate(23 23) scale(1.2)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M2 46 L6 34 L14 28 L22 25 L30 20 L35 14 L36 5 L41 10 L45 6 L46 13 L55 21 L55 24 L46 24 L41 27 L39 31 L39 38 L43 44 L35 44 L30 34 L26 35 L25 44 L18 44 L20 35 L14 38 Z"
+          fill="#BEECE3" stroke="#0F1513" stroke-width="1.5"/>
+    <path d="M2 46 L5.4 36 L11 39.7 Z" fill="#4DCCBD" stroke="#0F1513" stroke-width="1.5"/>
+    <path d="M46 24 L55 24 L55 21 L47 16 L43 21 Z" fill="#4DCCBD" stroke="#0F1513" stroke-width="1.5"/>
+    <path d="M36.6 8.5 L39.5 10.5 L36.2 12 Z" fill="#4DCCBD"/>
+    <circle cx="46.5" cy="15.7" r="1.3" fill="#0F1513"/>
+    <path d="M53.5 20.5 L55 21 L55 22.8 Z" fill="#0F1513"/>
+  </g>
+</svg>

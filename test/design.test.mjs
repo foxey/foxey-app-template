@@ -29,6 +29,17 @@ test('icon sprite is well-formed (attributes separated by whitespace, mark prese
   assert.match(sprite, /<symbol id="mark"/);
 });
 
+test('brand SVGs are well-formed XML (no -- inside comments) and both marks are in the sprite', () => {
+  for (const f of walk(join(root, 'design/brand'), (p) => p.endsWith('.svg'))) {
+    const src = read(f);
+    for (const c of src.matchAll(/<!--([\s\S]*?)-->/g)) assert.ok(!c[1].includes('--'), `${relative(root, f)}: "--" inside a comment`);
+    assert.match(src, /^<svg[^>]*xmlns="http:\/\/www.w3.org\/2000\/svg"/, relative(root, f));
+  }
+  const sprite = read(join(root, 'design/icons/sprite.svg'));
+  assert.match(sprite, /<symbol id="mark"/);
+  assert.match(sprite, /<symbol id="mark-side"/);
+});
+
 test('light and dark define the same colour roles', () => {
   const { color, status } = loadTokens();
   assert.deepEqual(Object.keys(color.light), Object.keys(color.dark));

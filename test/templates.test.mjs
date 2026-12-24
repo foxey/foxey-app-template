@@ -95,3 +95,20 @@ test('dev server serves a template with the design folder mounted', async () => 
     server.close();
   }
 });
+
+test('--logo side points the pages at the side mark and swaps the app icons', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'fx-'));
+  try {
+    const target = join(dir, 'app');
+    createApp({ template: 'website', target, name: 'Side', logo: 'side' });
+    const pub = join(target, 'public');
+    assert.match(read(join(pub, 'index.html')), /sprite\.svg#mark-side"/);
+    assert.doesNotMatch(read(join(pub, 'index.html')), /sprite\.svg#mark"/);
+    assert.deepEqual(readFileSync(join(pub, 'design/brand/app-icon-512.png')), readFileSync(join(pub, 'design/brand/app-icon-side-512.png')));
+    assert.ok(existsSync(join(target, 'LICENSE')));
+    assert.match(read(join(target, 'package.json')), /GPL-3.0-or-later/);
+    assert.throws(() => createApp({ template: 'spa', target: join(dir, 'x'), name: 'X', logo: 'round' }), /--logo/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

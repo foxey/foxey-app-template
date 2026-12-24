@@ -2,9 +2,9 @@
   <!--
     PLACEHOLDER app mark (a simple fox head). Replace it with your app's own mark, but keep the rule from the
     design language: the mark is drawn in three theme roles and never recoloured elsewhere.
-      fill   --fx-logo-fill   (secondaryContainer in light, inversePrimary in dark)
-      accent --fx-logo-accent (primaryContainer)
-      line   --fx-logo-line   (onBackground, so dark mode gets a light outline)
+      fill   fx-logo-fill   (secondaryContainer in light, inversePrimary in dark)
+      accent fx-logo-accent (primaryContainer)
+      line   fx-logo-line   (onBackground, so dark mode gets a light outline)
     The fallbacks after each comma are the light values, so the file also renders as a stand-alone image.
     Use it through the sprite: <svg><use href="design/icons/sprite.svg#mark"/></svg> (npm run build:icons) so the variables are inherited.
     The Trombone logo itself is not part of this template.

@@ -15,6 +15,7 @@ only needed for the tooling (token build, tests, dev server, scaffolding).
 | `templates/website` | Multi-page static site: header, hero, cards, about, contact form with inline validation, 404 |
 | `templates/spa` | Single-page app with a hash router that manages focus and the document title |
 | `templates/webapp` | Installable app shell: bottom bar on phones, rail from 600 px, offline notice, activity list, detail flow with anchored actions, settings, manifest and service worker |
+| `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md` | GPL-3.0-or-later, how to report a vulnerability, how to contribute |
 | `docs/design-language.md` | The rules (read this before designing a screen) |
 | `scripts/` | `create`, `build-tokens`, `build-icons`, `check-contrast`, `dev-server` |
 | `test/` | Token sync, contrast, no hex colours, icons exist, HTML landmarks, scaffold output, router, action controller |
@@ -24,7 +25,7 @@ only needed for the tooling (token build, tests, dev server, scaffolding).
 ```sh
 npm run dev:gallery            # http://127.0.0.1:5173/gallery/
 npm run dev:webapp             # also dev:website, dev:spa
-npm run create -- webapp ../my-app --name "My App" --description "What it does."
+npm run create -- webapp ../my-app --name "My App" --description "What it does." [--logo side]
 cd ../my-app && npm run dev
 ```
 
@@ -42,8 +43,10 @@ To add an icon, download its SVG from Material Symbols Rounded into `design/icon
 
 ## Placeholders to replace in every app
 
-- `design/brand/app-mark.svg`, `app-icon.svg` and the PNGs: a generic fox. The Trombone logo is not included.
-  Keep the rule that the mark is drawn in three theme roles. Re-render the PNGs from `app-icon.svg` (192 and 512).
+- `design/brand/`: two placeholder marks, a fox seen from the front (`app-mark.svg`, the default) and a leaping fox
+  seen from the side (`app-mark-side.svg`, `npm run create -- ... --logo side`), each with an app icon (SVG and
+  192/512 PNG). The Trombone logo is not included. Keep the rule that a mark is drawn in three theme roles
+  (`--fx-logo-fill`, `-accent`, `-line`). Re-render the PNGs from the `app-icon*.svg` when you change a mark.
 - Copy is English. Set `<html lang>` to match your language.
 - `<meta name="theme-color">` and the manifest colours carry the two background hex values; keep them in step with the tokens.
 
@@ -56,4 +59,6 @@ Medical, dose and backend rules are left out on purpose, and nothing from the pr
 ## Licences
 
 Figtree: SIL OFL 1.1 (`LICENSES/Figtree-OFL.txt`). Icons: Material Symbols, Apache 2.0 (`LICENSES/Apache-2.0.txt`).
-Choose a licence for your own code before publishing this repository.
+The template's own code is GPL-3.0-or-later (`LICENSE`, copyright Michiel Fokke). Apps created with `npm run create`
+copy that code, so they start under the same licence and carry the `LICENSE` file. Replace it only if you hold the
+copyright to every file you copied, and keep the font and icon notices in `LICENSES/`.
