@@ -33,7 +33,8 @@ test('brand SVGs are well-formed XML (no -- inside comments) and both marks are 
   for (const f of walk(join(root, 'design/brand'), (p) => p.endsWith('.svg'))) {
     const src = read(f);
     for (const c of src.matchAll(/<!--([\s\S]*?)-->/g)) assert.ok(!c[1].includes('--'), `${relative(root, f)}: "--" inside a comment`);
-    assert.match(src, /^<svg[^>]*xmlns="http:\/\/www.w3.org\/2000\/svg"/, relative(root, f));
+    // An XML declaration (Inkscape writes one) is allowed before the root element.
+    assert.match(src, /^(<\?xml[^>]*\?>\s*)?<svg[^>]*xmlns="http:\/\/www.w3.org\/2000\/svg"/, relative(root, f));
   }
   const sprite = read(join(root, 'design/icons/sprite.svg'));
   assert.match(sprite, /<symbol id="mark"/);
