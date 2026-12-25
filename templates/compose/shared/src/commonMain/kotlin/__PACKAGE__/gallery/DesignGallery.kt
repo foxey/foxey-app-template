@@ -444,6 +444,13 @@ private fun Notices() {
 @Composable
 private fun Rows() {
     LinkRow(Icons.Rounded.Event, "Row that is one tap target", onClick = {}, detail = "Second line with one detail")
+    LinkRow(
+        Icons.Rounded.Event,
+        "Row with a status inside the card",
+        onClick = {},
+        detail = "Thursday 24 December",
+        status = { StatusChip(MaterialTheme.statusColors.done, Icons.Rounded.CheckCircle, "Done") },
+    )
     var on by remember { mutableStateOf(true) }
     SwitchRow("Notifications", "The whole row toggles. The state is spoken.", on) { on = it }
     DetailRow("Label above value", "Long values wrap at 200% font size and are never truncated, even a very long address.")

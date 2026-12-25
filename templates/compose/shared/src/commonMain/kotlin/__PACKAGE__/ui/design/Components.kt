@@ -119,10 +119,18 @@ fun DetailRow(label: String, value: String, modifier: Modifier = Modifier) {
 
 /**
  * A card that is one tap target of at least 56 dp: decorative kind icon, title (semibold), one optional detail line,
- * chevron. The icon is the kind of thing, never its status.
+ * an optional [status] (a StatusChip) under it inside the card, chevron. The icon is the kind of thing, never its
+ * status. The status is part of the card, so it is in the tap target and read with it.
  */
 @Composable
-fun LinkRow(icon: ImageVector, title: String, onClick: () -> Unit, modifier: Modifier = Modifier, detail: String? = null) {
+fun LinkRow(
+    icon: ImageVector,
+    title: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    detail: String? = null,
+    status: (@Composable () -> Unit)? = null,
+) {
     Surface(
         onClick = onClick,
         shape = FoxeyShapes.Card,
@@ -139,6 +147,10 @@ fun LinkRow(icon: ImageVector, title: String, onClick: () -> Unit, modifier: Mod
                 Text(title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
                 if (detail != null) {
                     Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (status != null) {
+                    Spacer(Modifier.size(FoxeyDimens.SpaceXs))
+                    status()
                 }
             }
             Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)

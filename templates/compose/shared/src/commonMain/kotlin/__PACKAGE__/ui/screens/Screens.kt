@@ -181,10 +181,8 @@ fun CalendarScreen(tasks: List<Task>, online: Boolean, onOpen: (Task) -> Unit, m
     }
     SectionPage(stringResource(Res.string.nav_calendar), online, modifier) {
         tasks.forEach { task ->
-            Column(verticalArrangement = Arrangement.spacedBy(FoxeyDimens.SpaceXs)) {
-                LinkRow(Icons.Rounded.Event, task.title, onClick = { onOpen(task) }, detail = task.date)
-                TaskStatusChip(task.status, Modifier.padding(start = FoxeyDimens.SpaceMd))
-            }
+            // The status sits inside the card, under the date, like the web template's calendar.
+            LinkRow(Icons.Rounded.Event, task.title, onClick = { onOpen(task) }, detail = task.date, status = { TaskStatusChip(task.status) })
         }
     }
 }
