@@ -213,21 +213,26 @@ private val scales = listOf(1f to "100%", 1.3f to "130%", 2f to "200%")
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalLayoutApi::class)
 @Composable
-fun DesignGallery(appName: String, settings: UserSettings = remember { InMemoryUserSettings() }) {
+fun DesignGallery(
+    appName: String,
+    settings: UserSettings = remember { InMemoryUserSettings() },
+    preferences: GalleryPreferences = remember { InMemoryGalleryPreferences() },
+) {
     // The gallery's own settings (GalleryActivity stores them apart from the app's), so the Settings page keeps its
     // state and the haptics switch governs the samples.
     CompositionLocalProvider(LocalUserSettings provides settings, LocalHapticsEnabled provides settings.hapticsEnabled) {
-        GalleryContent(appName)
+        GalleryContent(appName, preferences)
     }
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalLayoutApi::class)
 @Composable
-private fun GalleryContent(appName: String) {
-    val systemDark = isSystemInDarkTheme()
-    var dark by rememberSaveable { mutableStateOf(systemDark) }
-    var offline by rememberSaveable { mutableStateOf(false) }
-    var scale by rememberSaveable { mutableStateOf(1f) }
+private fun GalleryContent(appName: String, prefs: GalleryPreferences) {
+    // Dark, Offline and Text size are kept across restarts (GalleryPreferences); until Dark is touched it follows the
+    // system.
+    val dark = prefs.dark ?: isSystemInDarkTheme()
+    val offline = prefs.offline
+    val scale = prefs.textScale
     var categoryName by rememberSaveable { mutableStateOf(GalleryCategory.Tokens.name) }
     var pageId by rememberSaveable { mutableStateOf<String?>(null) }
     val category = GalleryCategory.valueOf(categoryName)
@@ -257,11 +262,11 @@ private fun GalleryContent(appName: String) {
                             AppMark(description = null, size = 32.dp)
                             Text("$appName design", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                         }
-                        TopSwitch("Dark", dark) { dark = it }
-                        TopSwitch("Offline", offline) { offline = it }
+                        TopSwitch("Dark", dark) { prefs.setDark(it) }
+                        TopSwitch("Offline", offline) { prefs.setOffline(it) }
                         Row(horizontalArrangement = Arrangement.spacedBy(FoxeyDimens.SpaceXs)) {
                             scales.forEach { (value, label) ->
-                                FilterChip(selected = scale == value, onClick = { scale = value }, label = { Text(label) })
+                                FilterChip(selected = scale == value, onClick = { prefs.setTextScale(value) }, label = { Text(label) })
                             }
                         }
                     }
