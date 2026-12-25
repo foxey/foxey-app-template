@@ -13,9 +13,11 @@ class GalleryActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        // A separate preferences file: toggling a switch in the gallery never changes the app's own settings.
+        val settings = PreferenceUserSettings(getSharedPreferences("gallery_settings", MODE_PRIVATE))
         setContent {
             CompositionLocalProvider(LocalReduceMotion provides animationsOff(this)) {
-                DesignGallery(appName = getString(R.string.app_name))
+                DesignGallery(appName = getString(R.string.app_name), settings = settings)
             }
         }
     }

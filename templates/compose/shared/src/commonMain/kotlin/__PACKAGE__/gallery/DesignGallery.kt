@@ -106,8 +106,12 @@ import {{PACKAGE}}.ui.screens.TaskStatus
 import {{PACKAGE}}.ui.screens.TodayScreen
 import {{PACKAGE}}.ui.theme.FoxeyDimens
 import {{PACKAGE}}.ui.theme.FoxeyShapes
+import {{PACKAGE}}.ui.settings.InMemoryUserSettings
+import {{PACKAGE}}.ui.settings.LocalUserSettings
+import {{PACKAGE}}.ui.settings.UserSettings
 import {{PACKAGE}}.ui.theme.FoxeyTheme
 import {{PACKAGE}}.ui.theme.LocalControlSizes
+import {{PACKAGE}}.ui.theme.LocalHapticsEnabled
 import {{PACKAGE}}.ui.theme.colorRoles
 import {{PACKAGE}}.ui.theme.statusColors
 
@@ -209,7 +213,17 @@ private val scales = listOf(1f to "100%", 1.3f to "130%", 2f to "200%")
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalLayoutApi::class)
 @Composable
-fun DesignGallery(appName: String) {
+fun DesignGallery(appName: String, settings: UserSettings = remember { InMemoryUserSettings() }) {
+    // The gallery's own settings (GalleryActivity stores them apart from the app's), so the Settings page keeps its
+    // state and the haptics switch governs the samples.
+    CompositionLocalProvider(LocalUserSettings provides settings, LocalHapticsEnabled provides settings.hapticsEnabled) {
+        GalleryContent(appName)
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalLayoutApi::class)
+@Composable
+private fun GalleryContent(appName: String) {
     val systemDark = isSystemInDarkTheme()
     var dark by rememberSaveable { mutableStateOf(systemDark) }
     var offline by rememberSaveable { mutableStateOf(false) }

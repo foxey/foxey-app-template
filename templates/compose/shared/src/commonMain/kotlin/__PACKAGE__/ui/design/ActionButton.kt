@@ -19,11 +19,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -91,18 +91,26 @@ fun ActionButton(
 ) {
     val scope = rememberCoroutineScope()
     val haptics = LocalHapticFeedback.current
-    val hapticsOn = LocalHapticsEnabled.current
+    val hapticsOn by rememberUpdatedState(LocalHapticsEnabled.current)
     val state = controller.state
-    LaunchedEffect(state) {
-        if (!hapticsOn) return@LaunchedEffect
-        when (state) {
-            ActionState.Confirmed, ActionState.Saved -> haptics.performHapticFeedback(HapticFeedbackType.Confirm)
-            ActionState.Failed -> haptics.performHapticFeedback(HapticFeedbackType.Reject)
-            else -> Unit
+    val pending = state == ActionState.Pending
+    // The tick plays right when the result arrives, in the tap's own coroutine and before the next frame. Often the
+    // screen swaps this button out as soon as the action succeeds (the task is done, so "Mark as done" goes); an
+    // effect keyed on the state would never run then.
+    val onClick: () -> Unit = {
+        scope.launch {
+            val before = controller.state
+            controller.run(task)
+            val after = controller.state
+            if (hapticsOn && after != before) {
+                when (after) {
+                    ActionState.Confirmed, ActionState.Saved -> haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+                    ActionState.Failed -> haptics.performHapticFeedback(HapticFeedbackType.Reject)
+                    else -> Unit
+                }
+            }
         }
     }
-    val pending = state == ActionState.Pending
-    val onClick: () -> Unit = { scope.launch { controller.run(task) } }
     val content: @Composable () -> Unit = {
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (pending) LoadingIndicator(Modifier.size(FoxeyDimens.SpaceLg)) else Icon(icon, contentDescription = null)

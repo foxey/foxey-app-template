@@ -87,6 +87,7 @@ import {{PACKAGE}}.ui.design.Heading
 import {{PACKAGE}}.ui.design.LinkRow
 import {{PACKAGE}}.ui.design.Notice
 import {{PACKAGE}}.ui.design.NoticeLevel
+import {{PACKAGE}}.ui.settings.LocalUserSettings
 import {{PACKAGE}}.ui.theme.FoxeyDimens
 import {{PACKAGE}}.ui.theme.LocalControlSizes
 
@@ -210,8 +211,13 @@ fun MoreScreen(page: MorePage, online: Boolean, onPage: (MorePage) -> Unit, modi
             LinkRow(Icons.Rounded.Info, stringResource(Res.string.more_about), { onPage(MorePage.About) }, detail = stringResource(Res.string.more_about_detail))
         }
         MorePage.Settings -> SubPage(stringResource(Res.string.more_settings), { onPage(MorePage.Hub) }, modifier) {
-            var haptics by rememberSaveable { mutableStateOf(true) }
-            SwitchRow(stringResource(Res.string.settings_haptics), stringResource(Res.string.settings_haptics_detail), haptics) { haptics = it }
+            // Stored by the host (UserSettings), so it survives leaving the page and restarting the app.
+            val settings = LocalUserSettings.current
+            SwitchRow(
+                stringResource(Res.string.settings_haptics),
+                stringResource(Res.string.settings_haptics_detail),
+                settings.hapticsEnabled,
+            ) { settings.setHapticsEnabled(it) }
         }
         MorePage.About -> SubPage(stringResource(Res.string.more_about), { onPage(MorePage.Hub) }, modifier) {
             DetailRow(stringResource(Res.string.about_version), version)

@@ -43,7 +43,11 @@ import {{PACKAGE}}.ui.screens.TaskDetailPage
 import {{PACKAGE}}.ui.screens.TaskStatus
 import {{PACKAGE}}.ui.screens.TodayScreen
 import {{PACKAGE}}.ui.screens.tabLabel
+import {{PACKAGE}}.ui.settings.InMemoryUserSettings
+import {{PACKAGE}}.ui.settings.LocalUserSettings
+import {{PACKAGE}}.ui.settings.UserSettings
 import {{PACKAGE}}.ui.theme.FoxeyTheme
+import {{PACKAGE}}.ui.theme.LocalHapticsEnabled
 import {{PACKAGE}}.ui.theme.LocalReduceMotion
 
 private val MainTab.icon: ImageVector
@@ -59,9 +63,13 @@ private val MainTab.icon: ImageVector
  * setting. Window insets are applied once, here.
  */
 @Composable
-fun App(online: Boolean = true, reduceMotion: Boolean = false) {
+fun App(online: Boolean = true, reduceMotion: Boolean = false, settings: UserSettings = remember { InMemoryUserSettings() }) {
     FoxeyTheme {
-        CompositionLocalProvider(LocalReduceMotion provides reduceMotion) {
+        CompositionLocalProvider(
+            LocalReduceMotion provides reduceMotion,
+            LocalUserSettings provides settings,
+            LocalHapticsEnabled provides settings.hapticsEnabled,
+        ) {
             Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
                 Box(Modifier.safeDrawingPadding()) {
                     AppShell(online)

@@ -21,8 +21,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        val settings = PreferenceUserSettings(getSharedPreferences("settings", MODE_PRIVATE))
         setContent {
-            App(online = rememberOnline(), reduceMotion = animationsOff(this))
+            App(online = rememberOnline(), reduceMotion = animationsOff(this), settings = settings)
         }
     }
 }
