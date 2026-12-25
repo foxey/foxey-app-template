@@ -47,7 +47,7 @@ object AppMarks {
     fun side(palette: LogoPalette): ImageVector =
         ImageVector.Builder(name = "mark-side", defaultWidth = 56.dp, defaultHeight = 56.dp, viewportWidth = 56f, viewportHeight = 56f).apply {
             addPath(
-                pathData = addPathNodes("M3.20 44.40 L4.00 39.50 L6.30 35.10 L11.20 31.50 L17.30 29.00 L20.90 25.10 L25.62 17.50 L31.45 12.88 L37.40 10.20 L40.80 4.10 L44.60 10.70 L47.34 12.66 L48.45 16.12 L51.26 19.38 L48.39 20.12 L43.86 18.11 L39.33 20.43 L43.92 24.82 L42.55 25.69 L36.06 22.35 L31.75 25.79 L28.77 30.24 L28.90 38.70 L32.10 43.10 L31.90 45.60 L26.78 41.44 L24.89 37.43 L21.90 35.30 L14.10 38.20 L4.60 45.80 Z"),
+                pathData = addPathNodes("M3.2 44.4 L4 39.5 L6.3 35.1 L11.2 31.5 L17.3 29 L20.9 25.1 L25.62 18.56 L31.26 13.65 L36.73 11.54 L40.8 4.1 L44.6 10.7 L47.34 12.66 L48.45 16.12 L51.26 19.38 L48.39 20.12 L43.86 18.11 L39.33 20.43 L43.92 24.82 L42.55 25.69 L36.06 22.35 L31.75 25.79 L28.77 30.24 L28.9 38.7 L32.1 43.1 L31.9 45.6 L26.78 41.44 L24.89 37.43 L21.9 35.3 L14.1 38.2 L4.6 45.8 Z"),
                 fill = SolidColor(palette.fill),
                 stroke = SolidColor(palette.line),
                 strokeLineWidth = 1.5f,
@@ -55,7 +55,7 @@ object AppMarks {
                 strokeLineJoin = StrokeJoin.Round,
             )
             addPath(
-                pathData = addPathNodes("M3.20 44.40 L4.00 39.50 L6.30 35.10 L8.90 42.20 L4.60 45.80 Z"),
+                pathData = addPathNodes("M3.2 44.4 L4 39.5 L6.3 35.1 L8.9 42.2 L4.6 45.8 Z"),
                 fill = SolidColor(palette.accent),
                 stroke = SolidColor(palette.line),
                 strokeLineWidth = 1.5f,
@@ -63,7 +63,7 @@ object AppMarks {
                 strokeLineJoin = StrokeJoin.Round,
             )
             addPath(
-                pathData = addPathNodes("M40.90 7.00 L42.80 10.60 L39.30 10.20 Z"),
+                pathData = addPathNodes("M40.9 7 L42.8 10.6 L39.3 10.2 Z"),
                 fill = SolidColor(palette.accent),
             )
             addPath(

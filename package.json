@@ -18,7 +18,8 @@
     "dev:spa": "node scripts/dev-server.mjs --root templates/spa/public --mount /design=design --mount /gallery=templates/spa/gallery",
     "dev:webapp": "node scripts/dev-server.mjs --root templates/webapp/public --mount /design=design --mount /gallery=templates/webapp/gallery",
     "create": "node scripts/create.mjs",
-    "build:compose": "node scripts/build-compose.mjs"
+    "build:compose": "node scripts/build-compose.mjs",
+    "build:brand": "node scripts/build-brand.mjs && npm run build"
   },
   "license": "GPL-3.0-or-later",
   "author": "Michiel Fokke"

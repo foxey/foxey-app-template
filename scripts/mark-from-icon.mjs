@@ -19,7 +19,8 @@ const ROLE = { '#beece3': 'fill', '#4dccbd': 'accent', '#0f1513': 'line' };
 const STROKE = 1.5; // the mark's stroke width (1.8 on the 1.2x tile)
 
 const toMark = ([x, y]) => [(x - 23) / 1.2, (y - 23) / 1.2];
-const fmt = (n) => (Math.round(n * 100) / 100).toFixed(2);
+/** Two decimals at most, no trailing zeros. */
+const fmt = (n) => String(Math.round(n * 100) / 100);
 
 /** Absolute points of a path made of M/m, L/l, H/h, V/v and Z/z (what the icon uses). */
 export function pathPoints(d) {
@@ -93,12 +94,19 @@ export function markElements(iconSvg) {
       const d = `M${pathPoints(attr(el, 'd')).map(conv).map(([x, y]) => `${fmt(x)} ${fmt(y)}`).join(' L')} Z`;
       out.push(`<path d="${d}" style="${style}"/>`);
     } else {
-      // An ellipse or circle keeps its own geometry; the tile transform goes into its matrix.
-      const cx = attr(el, 'cx');
-      const cy = attr(el, 'cy');
-      const rx = attr(el, tag === 'circle' ? 'r' : 'rx');
-      const ry = attr(el, tag === 'circle' ? 'r' : 'ry');
+      // An ellipse or circle keeps its own geometry; the tile transform goes into its matrix. Without a transform of
+      // its own, inside a group that already scales, it stays a plain circle or ellipse.
+      const cx = Number(attr(el, 'cx'));
+      const cy = Number(attr(el, 'cy'));
+      const rx = Number(attr(el, tag === 'circle' ? 'r' : 'rx'));
+      const ry = Number(attr(el, tag === 'circle' ? 'r' : 'ry'));
       const t = attr(el, 'transform');
+      if (!t && grouped) {
+        out.push(rx === ry
+          ? `<circle cx="${fmt(cx)}" cy="${fmt(cy)}" r="${fmt(rx)}" style="${style}"/>`
+          : `<ellipse cx="${fmt(cx)}" cy="${fmt(cy)}" rx="${fmt(rx)}" ry="${fmt(ry)}" style="${style}"/>`);
+        continue;
+      }
       const [a, b, c, d, e, f] = t ? /matrix\(([^)]+)\)/.exec(t)[1].trim().split(/[\s,]+/).map(Number) : [1, 0, 0, 1, 0, 0];
       const mtx = [a * k, b * k, c * k, d * k, (e - shift) * k, (f - shift) * k].map((v) => +v.toFixed(5)).join(' ');
       out.push(`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="matrix(${mtx})" style="${style}"/>`);
@@ -107,18 +115,27 @@ export function markElements(iconSvg) {
   return out;
 }
 
+export const MARKS = Object.keys(FILES);
+export const iconFile = (which) => join(root, 'design/brand', FILES[which][0]);
+
+/** Rewrites the mark of [which] ('front' or 'side') from its app icon. Returns the mark's file name. */
+export function updateMark(which) {
+  if (!FILES[which]) throw new Error(`unknown mark ${which} (expected ${MARKS.join(' or ')})`);
+  const markFile = join(root, 'design/brand', FILES[which][1]);
+  const mark = readFileSync(markFile, 'utf8');
+  const g = /(<g id="[a-z-]+"[^>]*>\n)[\s\S]*?(\s*<\/g>\s*<\/svg>)/.exec(mark);
+  if (!g) throw new Error('the mark needs a <g id="..."> as its last element');
+  const inner = markElements(readFileSync(iconFile(which), 'utf8')).map((e) => `    ${e}`).join('\n');
+  writeFileSync(markFile, mark.replace(g[0], `${g[1]}${inner}${g[2]}`));
+  return FILES[which][1];
+}
+
 const invokedDirectly = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (invokedDirectly) {
   const which = process.argv[2];
   if (!FILES[which]) {
-    console.error('Usage: node scripts/mark-from-icon.mjs <side|front>');
+    console.error('Usage: node scripts/mark-from-icon.mjs <side|front>   (npm run build:brand does both and the PNGs)');
     process.exit(2);
   }
-  const [iconFile, markFile] = FILES[which].map((f) => join(root, 'design/brand', f));
-  const mark = readFileSync(markFile, 'utf8');
-  const g = /(<g id="[a-z-]+"[^>]*>\n)[\s\S]*?(\s*<\/g>\s*<\/svg>)/.exec(mark);
-  if (!g) throw new Error('the mark needs a <g id="..."> as its last element');
-  const inner = markElements(readFileSync(iconFile, 'utf8')).map((e) => `    ${e}`).join('\n');
-  writeFileSync(markFile, mark.replace(g[0], `${g[1]}${inner}${g[2]}`));
-  console.log(`wrote design/brand/${FILES[which][1]} from ${FILES[which][0]}`);
+  console.log(`wrote design/brand/${updateMark(which)} from ${FILES[which][0]}`);
 }

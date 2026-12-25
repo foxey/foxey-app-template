@@ -99,7 +99,8 @@ To add an icon, download its SVG from Material Symbols Rounded into `design/icon
 - `design/brand/`: two placeholder marks, a fox seen from the front (`app-mark.svg`, the default) and a pouncing fox
   seen from the side (`app-mark-side.svg`, `npm run create -- ... --logo side`), each with an app icon (SVG and
   192/512 PNG). The Trombone logo is not included. Keep the rule that a mark is drawn in three theme roles
-  (`--fx-logo-fill`, `-accent`, `-line`). Re-render the PNGs from the `app-icon*.svg` when you change a mark.
+  (`--fx-logo-fill`, `-accent`, `-line`). Edit the app icons (`app-icon*.svg`) and run `npm run build:brand`: it
+  updates the marks, the PNGs, the sprite and the Compose logo and launcher icon (macOS, for the PNG render).
 - Copy is English. Set `<html lang>` to match your language.
 - `<meta name="theme-color">` and the manifest colours carry the two background hex values; keep them in step with the tokens.
 

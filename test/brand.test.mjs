@@ -12,10 +12,11 @@ test('pathPoints reads relative and absolute M, L, H and V', () => {
   assert.deepEqual(pathPoints('M8 6 L22 17 Z'), [[8, 6], [22, 17]]);
 });
 
-test('the side mark has the same shapes as the side app icon (run: node scripts/mark-from-icon.mjs side)', () => {
-  const mark = read('app-mark-side.svg');
-  const inner = /<g id="mark-side"[^>]*>([\s\S]*?)<\/g>/.exec(mark)[1];
-  const actual = [...inner.matchAll(/<(?:path|ellipse|circle)\b[\s\S]*?\/>/g)].map((m) => m[0].replace(/\s+/g, ' '));
-  const expected = markElements(read('app-icon-side.svg')).map((e) => e.replace(/\s+/g, ' '));
-  assert.deepEqual(actual, expected);
-});
+for (const [mark, icon, id] of [['app-mark.svg', 'app-icon.svg', 'mark'], ['app-mark-side.svg', 'app-icon-side.svg', 'mark-side']]) {
+  test(`${mark} has the same shapes as ${icon} (run: npm run build:brand)`, () => {
+    const inner = new RegExp(`<g id="${id}"[^>]*>([\\s\\S]*?)<\\/g>`).exec(read(mark))[1];
+    const actual = [...inner.matchAll(/<(?:path|ellipse|circle)\b[\s\S]*?\/>/g)].map((m) => m[0].replace(/\s+/g, ' '));
+    const expected = markElements(read(icon)).map((e) => e.replace(/\s+/g, ' '));
+    assert.deepEqual(actual, expected);
+  });
+}
