@@ -93,6 +93,14 @@ test('static website pages have exactly one h1', () => {
   }
 });
 
+test('code-only focus targets (tabindex -1) get no focus ring, and no element has a positive tabindex', () => {
+  const base = read(join(root, 'design/css/base.css')).replace(/\s+/g, ' ');
+  assert.match(base, /\[tabindex='-1'\]:focus, \[tabindex='-1'\]:focus-visible \{ outline: none; \}/);
+  for (const f of walk(root, (p) => /\.(html|js)$/.test(p) && !p.includes('/test/'))) {
+    assert.doesNotMatch(read(f), /tabindex="[1-9]|tabIndex = [1-9]/, relative(root, f));
+  }
+});
+
 test('every icon-only button has an accessible name', () => {
   for (const f of walk(root, (p) => p.endsWith('.html') && !p.includes('/test/'))) {
     for (const m of read(f).matchAll(/<button class="fx-icon-button"([^>]*)>/g)) {

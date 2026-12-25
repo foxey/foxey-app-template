@@ -59,6 +59,14 @@ p, li, dd, dt, h1, h2, h3, h4, label {
   outline-offset: 2px;
 }
 
+/* Elements that only get focus from code (tabindex="-1"): the page heading or <main> after a route change and the
+   skip-link target. Moving focus there tells keyboard and screen-reader users where the new content starts, but
+   they are not controls, so they get no focus ring. Controls keep theirs. */
+[tabindex='-1']:focus,
+[tabindex='-1']:focus-visible {
+  outline: none;
+}
+
 ::selection {
   background: var(--md-sys-color-primary-container);
   color: var(--md-sys-color-on-surface);
