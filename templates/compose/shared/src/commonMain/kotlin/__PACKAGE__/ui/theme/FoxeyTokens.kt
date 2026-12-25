@@ -173,6 +173,14 @@ object FoxeyDimens {
     /** Minimum touch target for an action, and for a row or card that is one tap target. */
     val Target = 48.dp
     val Row = 56.dp
+
+    /**
+     * Compact controls on large landscape windows (840 dp and wider, landscape), after GitHub Primer: 32 dp controls,
+     * 40 dp large ones; the touch target stays at least [TargetCoarse].
+     */
+    val ControlCompact = 32.dp
+    val ControlCompactLarge = 40.dp
+    val TargetCoarse = 44.dp
 }
 
 /** Static shapes. Cards and notices are far less round than the pill buttons, so a card never looks like a button. */

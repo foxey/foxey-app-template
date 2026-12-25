@@ -1,15 +1,25 @@
 package {{PACKAGE}}.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import {{PACKAGE}}.shared.generated.resources.Res
@@ -23,6 +33,66 @@ val LocalReduceMotion = compositionLocalOf { false }
 
 /** Haptic ticks for confirmed, saved and failed actions. On by default; a Settings switch may turn it off. */
 val LocalHapticsEnabled = compositionLocalOf { true }
+
+/**
+ * Minimum heights of controls. [control]: buttons, the back row; [large]: prominent buttons; [row]: a switch or
+ * choice row. Touch sizes by default; compact on large landscape windows (see [ProvideControlSizes]).
+ */
+@Immutable
+data class ControlSizes(
+    val control: Dp,
+    val large: Dp,
+    val row: Dp,
+    val compact: Boolean,
+    /** Content padding for Button, FilledTonalButton and OutlinedButton. */
+    val buttonPadding: PaddingValues,
+    /** Content padding for TextButton. */
+    val textButtonPadding: PaddingValues,
+)
+
+val TouchControlSizes = ControlSizes(
+    control = FoxeyDimens.Target,
+    large = FoxeyDimens.Row,
+    row = FoxeyDimens.Row,
+    compact = false,
+    buttonPadding = ButtonDefaults.ContentPadding,
+    textButtonPadding = ButtonDefaults.TextButtonContentPadding,
+)
+
+/** Primer control.medium: 6 dp top and bottom (32 dp with a 20 dp label line), 16 dp at the sides for the pill. */
+val CompactControlSizes = ControlSizes(
+    control = FoxeyDimens.ControlCompact,
+    large = FoxeyDimens.ControlCompactLarge,
+    row = FoxeyDimens.TargetCoarse,
+    compact = true,
+    buttonPadding = PaddingValues(horizontal = FoxeyDimens.SpaceMd, vertical = 6.dp),
+    textButtonPadding = PaddingValues(horizontal = FoxeyDimens.SpaceSm, vertical = 6.dp),
+)
+
+val LocalControlSizes = staticCompositionLocalOf { TouchControlSizes }
+
+/** True for a window of at least 840 dp wide in landscape: the window where controls are compact. Pure. */
+fun isCompactWindow(width: Dp, height: Dp): Boolean = width >= 840.dp && width > height
+
+/**
+ * Compact controls on large landscape windows (tablet in landscape, desktop), like the web templates: 32 dp
+ * controls and 40 dp large ones. Android is a touch platform, so the touch target stays at least 44 dp
+ * ([LocalMinimumInteractiveComponentSize]) while the control looks smaller. Portrait and phones keep the touch sizes.
+ */
+@Composable
+fun ProvideControlSizes(content: @Composable () -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        if (isCompactWindow(maxWidth, maxHeight)) {
+            CompositionLocalProvider(
+                LocalControlSizes provides CompactControlSizes,
+                LocalMinimumInteractiveComponentSize provides FoxeyDimens.TargetCoarse,
+                content = content,
+            )
+        } else {
+            CompositionLocalProvider(LocalControlSizes provides TouchControlSizes, content = content)
+        }
+    }
+}
 
 /**
  * Figtree, bundled (SIL OFL 1.1, LICENSES/Figtree-OFL.txt). Medium (500) uses the SemiBold file: only Regular,
@@ -64,6 +134,8 @@ fun FoxeyTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable 
         typography = remember(family) { foxeyTypography(family) },
         motionScheme = MotionScheme.expressive(),
     ) {
-        CompositionLocalProvider(LocalStatusColors provides foxeyStatusColors(scheme, darkTheme), content = content)
+        CompositionLocalProvider(LocalStatusColors provides foxeyStatusColors(scheme, darkTheme)) {
+            ProvideControlSizes(content)
+        }
     }
 }

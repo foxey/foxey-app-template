@@ -107,6 +107,7 @@ import {{PACKAGE}}.ui.screens.TodayScreen
 import {{PACKAGE}}.ui.theme.FoxeyDimens
 import {{PACKAGE}}.ui.theme.FoxeyShapes
 import {{PACKAGE}}.ui.theme.FoxeyTheme
+import {{PACKAGE}}.ui.theme.LocalControlSizes
 import {{PACKAGE}}.ui.theme.colorRoles
 import {{PACKAGE}}.ui.theme.statusColors
 
@@ -280,7 +281,7 @@ fun DesignGallery(appName: String) {
 @Composable
 private fun TopSwitch(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(
-        Modifier.heightIn(min = FoxeyDimens.Target).toggleable(checked, role = Role.Switch, onValueChange = onChange),
+        Modifier.heightIn(min = LocalControlSizes.current.row).toggleable(checked, role = Role.Switch, onValueChange = onChange),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(FoxeyDimens.SpaceSm),
     ) {
@@ -446,12 +447,21 @@ private fun ThreeSteps() {
     FlowScaffold(
         actions = {
             // Both actions are always there and always do something, so the action area never changes.
-            Button(onClick = { i = if (i == steps.lastIndex) 0 else i + 1 }, modifier = Modifier.fillMaxWidth().heightIn(min = FoxeyDimens.Row)) {
+            val sizes = LocalControlSizes.current
+            Button(
+                onClick = { i = if (i == steps.lastIndex) 0 else i + 1 },
+                modifier = Modifier.fillMaxWidth().heightIn(min = sizes.large),
+                contentPadding = sizes.buttonPadding,
+            ) {
                 Icon(Icons.AutoMirrored.Rounded.ArrowForward, null)
                 Spacer(Modifier.width(FoxeyDimens.SpaceSm))
                 Text(if (i == steps.lastIndex) "Finish" else "Next")
             }
-            TextButton(onClick = { i = 0 }, modifier = Modifier.fillMaxWidth().heightIn(min = FoxeyDimens.Target)) {
+            TextButton(
+                onClick = { i = 0 },
+                modifier = Modifier.fillMaxWidth().heightIn(min = sizes.control),
+                contentPadding = sizes.textButtonPadding,
+            ) {
                 Icon(Icons.Rounded.Refresh, null)
                 Spacer(Modifier.width(FoxeyDimens.SpaceSm))
                 Text("Start again")

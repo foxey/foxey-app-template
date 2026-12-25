@@ -89,6 +89,14 @@ ${space}
     /** Minimum touch target for an action, and for a row or card that is one tap target. */
     val Target = ${dp(tokens.size.target)}
     val Row = ${dp(tokens.size.row)}
+
+    /**
+     * Compact controls on large landscape windows (840 dp and wider, landscape), after GitHub Primer: 32 dp controls,
+     * 40 dp large ones; the touch target stays at least [TargetCoarse].
+     */
+    val ControlCompact = ${dp(tokens.size['control-compact'])}
+    val ControlCompactLarge = ${dp(tokens.size['control-compact-large'])}
+    val TargetCoarse = ${dp(tokens.size['target-coarse'])}
 }
 
 /** Static shapes. Cards and notices are far less round than the pill buttons, so a card never looks like a button. */

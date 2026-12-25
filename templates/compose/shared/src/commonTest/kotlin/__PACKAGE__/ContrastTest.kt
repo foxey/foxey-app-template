@@ -8,6 +8,9 @@ import {{PACKAGE}}.ui.brand.logoPalette
 import {{PACKAGE}}.ui.theme.FoxeyDarkColors
 import {{PACKAGE}}.ui.theme.FoxeyLightColors
 import {{PACKAGE}}.ui.theme.foxeyStatusColors
+import {{PACKAGE}}.ui.theme.CompactControlSizes
+import {{PACKAGE}}.ui.theme.isCompactWindow
+import androidx.compose.ui.unit.dp
 
 /** WCAG contrast of the pairings the starter uses: 4.5:1 for text, 3:1 for the logo outline on the page. */
 class ContrastTest {
@@ -37,6 +40,16 @@ class ContrastTest {
             assertTrue(ratio(s.onSurface, s.secondaryContainer) >= 4.5)
             assertTrue(ratio(s.onErrorContainer, s.errorContainer) >= 4.5)
         }
+    }
+
+    @Test
+    fun controlsAreCompactOnlyOnLargeLandscapeWindows() {
+        assertTrue(isCompactWindow(1280.dp, 800.dp), "desktop")
+        assertTrue(isCompactWindow(1024.dp, 768.dp), "tablet in landscape")
+        assertTrue(!isCompactWindow(768.dp, 1024.dp), "tablet in portrait")
+        assertTrue(!isCompactWindow(840.dp, 900.dp), "wide but portrait")
+        assertTrue(!isCompactWindow(800.dp, 360.dp), "phone in landscape")
+        assertTrue(CompactControlSizes.row >= 44.dp, "touch target stays at least 44 dp")
     }
 
     @Test

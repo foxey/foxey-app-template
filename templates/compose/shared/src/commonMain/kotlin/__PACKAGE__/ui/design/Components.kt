@@ -36,6 +36,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import {{PACKAGE}}.ui.theme.FoxeyDimens
 import {{PACKAGE}}.ui.theme.FoxeyShapes
+import {{PACKAGE}}.ui.theme.LocalControlSizes
 import {{PACKAGE}}.ui.theme.StatusColor
 import {{PACKAGE}}.ui.theme.statusColors
 
@@ -89,7 +90,8 @@ fun StatusChip(status: StatusColor, icon: ImageVector, text: String, modifier: M
 /** "Back": arrow plus a visible label, never an icon-only back button. System back must work as well. */
 @Composable
 fun BackRow(label: String, onBack: () -> Unit, modifier: Modifier = Modifier) {
-    TextButton(onClick = onBack, modifier = modifier.heightIn(min = FoxeyDimens.Target)) {
+    val sizes = LocalControlSizes.current
+    TextButton(onClick = onBack, modifier = modifier.heightIn(min = sizes.control), contentPadding = sizes.textButtonPadding) {
         Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null)
         Spacer(Modifier.size(FoxeyDimens.SpaceSm))
         Text(label)

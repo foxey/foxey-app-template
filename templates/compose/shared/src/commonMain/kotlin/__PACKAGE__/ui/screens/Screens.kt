@@ -88,6 +88,7 @@ import {{PACKAGE}}.ui.design.LinkRow
 import {{PACKAGE}}.ui.design.Notice
 import {{PACKAGE}}.ui.design.NoticeLevel
 import {{PACKAGE}}.ui.theme.FoxeyDimens
+import {{PACKAGE}}.ui.theme.LocalControlSizes
 
 // The starter screens. They are stateless (data and callbacks in, UI out), so the design gallery can show every
 // state on synthetic data. Replace them with your own; keep the gallery pages in step.
@@ -236,7 +237,7 @@ fun SubPage(title: String, onBack: () -> Unit, modifier: Modifier = Modifier, co
 @Composable
 fun SwitchRow(title: String, detail: String?, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().heightIn(min = FoxeyDimens.Row)
+        Modifier.fillMaxWidth().heightIn(min = LocalControlSizes.current.row)
             .toggleable(value = checked, role = Role.Switch, onValueChange = onChange),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(FoxeyDimens.SpaceMd),
@@ -273,7 +274,8 @@ fun TaskDetailPage(
             } else {
                 androidx.compose.material3.OutlinedButton(
                     onClick = { asking = true },
-                    modifier = Modifier.fillMaxWidth().heightIn(min = FoxeyDimens.Row),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = LocalControlSizes.current.large),
+                    contentPadding = LocalControlSizes.current.buttonPadding,
                 ) {
                     Icon(Icons.Rounded.Refresh, contentDescription = null)
                     Text(stringResource(Res.string.undo), Modifier.padding(start = FoxeyDimens.SpaceSm))
@@ -295,11 +297,20 @@ fun TaskDetailPage(
                 Column(Modifier.padding(FoxeyDimens.SpaceLg), verticalArrangement = Arrangement.spacedBy(FoxeyDimens.SpaceMd)) {
                     Text(stringResource(Res.string.undo_title), style = MaterialTheme.typography.headlineSmall)
                     Text(stringResource(Res.string.undo_text), style = MaterialTheme.typography.bodyLarge)
-                    Button(onClick = { asking = false; onUndo(task) }, modifier = Modifier.fillMaxWidth().heightIn(min = FoxeyDimens.Target)) {
+                    val sizes = LocalControlSizes.current
+                    Button(
+                        onClick = { asking = false; onUndo(task) },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = sizes.control),
+                        contentPadding = sizes.buttonPadding,
+                    ) {
                         Icon(Icons.Rounded.Check, contentDescription = null)
                         Text(stringResource(Res.string.undo_confirm), Modifier.padding(start = FoxeyDimens.SpaceSm))
                     }
-                    TextButton(onClick = { asking = false }, modifier = Modifier.fillMaxWidth().heightIn(min = FoxeyDimens.Target)) {
+                    TextButton(
+                        onClick = { asking = false },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = sizes.control),
+                        contentPadding = sizes.textButtonPadding,
+                    ) {
                         Icon(Icons.Rounded.Close, contentDescription = null)
                         Text(stringResource(Res.string.cancel), Modifier.padding(start = FoxeyDimens.SpaceSm))
                     }

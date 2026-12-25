@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import kotlinx.coroutines.launch
 import {{PACKAGE}}.ui.theme.FoxeyDimens
+import {{PACKAGE}}.ui.theme.LocalControlSizes
 import {{PACKAGE}}.ui.theme.LocalHapticsEnabled
 
 /** Action feedback states (design language, "Action feedback"). */
@@ -110,11 +111,12 @@ fun ActionButton(
         }
     }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(FoxeyDimens.SpaceSm)) {
-        val buttonModifier = Modifier.fillMaxWidth().heightIn(min = FoxeyDimens.Row)
+        val sizes = LocalControlSizes.current
+        val buttonModifier = Modifier.fillMaxWidth().heightIn(min = sizes.large)
         if (secondary) {
-            OutlinedButton(onClick = onClick, enabled = !pending, modifier = buttonModifier) { content() }
+            OutlinedButton(onClick = onClick, enabled = !pending, modifier = buttonModifier, contentPadding = sizes.buttonPadding) { content() }
         } else {
-            Button(onClick = onClick, enabled = !pending, modifier = buttonModifier) { content() }
+            Button(onClick = onClick, enabled = !pending, modifier = buttonModifier, contentPadding = sizes.buttonPadding) { content() }
         }
         val note = when (state) {
             ActionState.Confirmed -> Triple(Icons.Rounded.CheckCircle, confirmedText, false)
