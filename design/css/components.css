@@ -442,6 +442,69 @@ textarea.fx-field__control { min-block-size: calc(var(--fx-size-row) * 2); resiz
 .fx-empty__art .fx-icon { inline-size: 5rem; block-size: 5rem; }
 .fx-empty__text { max-inline-size: 30rem; }
 
+/* ---------- Compact form controls on wide landscape windows (desktop, tablet in landscape) ----------
+   Sizes after GitHub's Primer: 32 px controls (control.medium), 40 px for prominent ones (control.large), 14 px text.
+   Portrait tablets and phones keep the touch sizes above. Cards, rows, notices and navigation are not affected. */
+@media (min-width: 840px) and (orientation: landscape) {
+  .fx-button {
+    position: relative;
+    min-block-size: var(--fx-size-control-compact);
+    padding: 0 var(--fx-space-md);
+    gap: var(--fx-space-xs);
+  }
+  .fx-button .fx-icon,
+  .fx-icon-button .fx-icon,
+  .fx-back .fx-icon { inline-size: 1.125rem; block-size: 1.125rem; }
+  .fx-button .fx-loading { inline-size: 1.125rem; block-size: 1.125rem; }
+  .fx-button--lg { min-block-size: var(--fx-size-control-compact-large); padding-inline: var(--fx-space-lg); }
+  .fx-button--text { padding-inline: var(--fx-space-sm); }
+  .fx-icon-button { position: relative; inline-size: var(--fx-size-control-compact); block-size: var(--fx-size-control-compact); }
+  .fx-back { position: relative; min-block-size: var(--fx-size-control-compact); }
+
+  .fx-field__control {
+    min-block-size: var(--fx-size-control-compact);
+    padding: calc(0.375rem - 1px) 0.75rem; /* 6 px block, 12 px inline, minus the border: 32 px in total */
+    border-radius: var(--fx-radius-chip);
+    font-size: var(--md-sys-typescale-body-medium-size);
+    line-height: var(--md-sys-typescale-body-medium-line);
+  }
+  textarea.fx-field__control { min-block-size: calc(var(--fx-size-control-compact) * 3); }
+  .fx-field__label { font-size: var(--md-sys-typescale-label-large-size); }
+  .fx-field__error .fx-icon { inline-size: 1.125rem; block-size: 1.125rem; }
+
+  .fx-switch-row { min-block-size: var(--fx-size-control-compact-large); padding-block: var(--fx-space-xs); }
+  .fx-switch { inline-size: 2.5rem; block-size: 1.5rem; }
+  .fx-switch::before { inset-inline-start: 0.1875rem; inline-size: 0.75rem; block-size: 0.75rem; }
+  .fx-switch:checked::before,
+  .fx-switch:checked::after { inset-inline-start: 1.0625rem; inline-size: 1.125rem; block-size: 1.125rem; }
+  .fx-choice-row { min-block-size: var(--fx-size-control-compact); }
+  .fx-choice-row input { inline-size: 1rem; block-size: 1rem; }
+}
+
+/* On a touch screen (tablet in landscape) a compact control keeps a tap area of at least 44 px: the visible control
+   stays small, an invisible box around it takes the tap. Text fields stay 40 px with 16 px text, because iOS zooms
+   into a focused field with smaller text. */
+@media (min-width: 840px) and (orientation: landscape) and (pointer: coarse) {
+  .fx-button::before,
+  .fx-icon-button::before,
+  .fx-back::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    min-inline-size: max(100%, var(--fx-size-target-coarse));
+    min-block-size: max(100%, var(--fx-size-target-coarse));
+    transform: translate(-50%, -50%);
+  }
+  .fx-field__control {
+    min-block-size: var(--fx-size-control-compact-large);
+    font-size: var(--md-sys-typescale-body-large-size);
+    line-height: var(--md-sys-typescale-body-large-line);
+  }
+  .fx-switch-row,
+  .fx-choice-row { min-block-size: var(--fx-size-target-coarse); }
+}
+
 /* ---------- Action feedback line (idle, pending, saved on device, confirmed, failed) ---------- */
 .fx-action-note { display: flex; align-items: center; gap: var(--fx-space-sm); min-block-size: 1.5rem; font-size: var(--md-sys-typescale-body-medium-size); }
 .fx-action-note[hidden] { display: none; }

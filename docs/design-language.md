@@ -58,6 +58,12 @@ pick silently.
 - Spacing tokens: 4, 8, 16, 24, 32, 40 px (`--fx-space-xs` to `-xxl`). Page padding and card padding are 24 px.
 - Touch targets: 48 px minimum for an action, 56 px for a row or card that is one tap target. Put the target on the
   whole card (`.fx-card--link` with a stretched link), not on a small arrow.
+- **Compact form controls on wide landscape windows** (840 px and wider, landscape: desktop, tablet in landscape).
+  Buttons, the back row, icon buttons, fields, selects, switches, checkboxes and radios take the GitHub Primer sizes:
+  32 px controls, 40 px for a large button (`--fx-size-control-compact`, `-compact-large`), 14 px field text, 8 px
+  field corners. Buttons stay pills. On a touch screen the tap area of a compact button stays at least 44 px (an
+  invisible box around it) and fields stay 40 px with 16 px text, because iOS zooms into a focused field with smaller
+  text. Portrait windows and phones keep the 48 and 56 px sizes. Cards, rows, notices and navigation do not change.
 - Breakpoints (Material 3 window size classes): under 600 px is compact, 600 and up uses a navigation rail.
   Content is at most 1200 px wide and reading text at most 720 px.
 

@@ -128,7 +128,7 @@ function buttons() {
 }
 
 function actionFeedback() {
-  const outcome = h('select', { class: 'fx-field__control', id: 'g-outcome', style: 'inline-size:auto;min-block-size:3rem' },
+  const outcome = h('select', { class: 'fx-field__control', id: 'g-outcome', style: 'inline-size:auto' },
     h('option', { value: 'confirmed' }, 'Confirmed'), h('option', { value: 'saved' }, 'Saved on this device'), h('option', { value: 'failed' }, 'Failed'));
   const text = h('p', { class: 'fx-card__text' }, 'Not done yet.');
   const label = h('span', {}, 'Mark as done');
