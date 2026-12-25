@@ -45,9 +45,14 @@ test('dev server refuses paths outside its folder', () => {
   assert.equal(safeJoin('/srv/site', '%2e%2e/etc/passwd'), null);
   assert.equal(safeJoin('/srv/site', '/a/../../etc/passwd'), '/srv/site/etc/passwd', 'stays inside the folder');
   assert.equal(safeJoin('/srv/site', '/css/a.css'), '/srv/site/css/a.css');
-  assert.deepEqual(parseArgs(['--root', 'x', '--mount', '/design=design', '--port', '1']), { root: 'x', mounts: [{ prefix: '/design', dir: 'design' }], spa: false, port: 1 });
+  assert.deepEqual(parseArgs(['--root', 'x', '--mount', '/design=design', '--port', '1']), { root: 'x', mounts: [{ prefix: '/design', dir: 'design' }], spa: false, port: 1, host: '127.0.0.1' });
 });
 
 test('contrast helper: black on white is 21:1', () => {
   assert.equal(Math.round(contrast('#000000', '#ffffff')), 21);
+});
+
+test('dev server listens on localhost unless --host is given', () => {
+  assert.equal(parseArgs([]).host, '127.0.0.1');
+  assert.equal(parseArgs(['--host', '0.0.0.0']).host, '0.0.0.0');
 });

@@ -31,7 +31,8 @@ fonts (report them upstream), and any service you do not own.
 
 ## Things worth knowing
 
-- The dev server is for local development only. It binds to `127.0.0.1`, sends no cache headers and refuses paths
+- The dev server is for local development only. It binds to `127.0.0.1` by default (`--host 0.0.0.0` opens it to the
+  local network, for testing on a phone; only use that on a network you trust), sends no cache headers and refuses paths
   outside its folders, but it is not hardened for production use.
 - Templates have no runtime dependencies and load no scripts, fonts or styles from other origins. If you add one,
   add a Content Security Policy and pin it with integrity attributes.

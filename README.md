@@ -29,6 +29,7 @@ only needed for the tooling (token build, tests, dev server, scaffolding).
 npm run dev:gallery            # design system only: http://127.0.0.1:5173/gallery/
 npm run dev:webapp             # app: http://127.0.0.1:5173/  gallery: http://127.0.0.1:5173/gallery/
                                # also dev:website and dev:spa
+npm run dev:webapp -- --host 0.0.0.0   # reachable from a phone on the same Wi-Fi; prints the LAN address
 npm run create -- webapp ../my-app --name "My App" --description "What it does." [--logo side]
 npm run create -- compose ../my-app --name "My App" [--package org.example.myapp] [--logo side]
 cd ../my-app && npm run dev
