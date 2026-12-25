@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <title>{{APP_NAME}} design gallery</title>
+  <link rel="stylesheet" href="../design/css/design.css">
+  <link rel="stylesheet" href="../design/gallery/gallery.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="icon" href="../design/brand/app-mark.svg" type="image/svg+xml">
+</head>
+<body>
+  <!-- Development tool: the design system and every screen of this app on synthetic data. It lives outside public/,
+       so a deployment of public/ never contains it; the dev server mounts it at /gallery/. -->
+
+  <a class="fx-skip-link" href="#main">Skip to content</a>
+  <header class="g-top">
+    <a class="fx-back" id="gallery-back" href="#/c/tokens" hidden><svg class="fx-icon" aria-hidden="true"><use href="../design/icons/sprite.svg#icon-arrow-back"/></svg><span>Back</span></a>
+    <span class="g-top__title"><svg viewBox="0 0 56 56" aria-hidden="true"><use href="../design/icons/sprite.svg#mark"/></svg><span id="gallery-title">Gallery</span></span>
+    <label class="fx-switch-row"><span class="fx-switch-row__title">Dark</span><input class="fx-switch" type="checkbox" role="switch" id="gallery-dark"></label>
+    <label class="fx-switch-row"><span class="fx-switch-row__title">Offline</span><input class="fx-switch" type="checkbox" role="switch" id="gallery-offline"></label>
+    <label class="fx-switch-row"><span class="fx-switch-row__title">Text size</span>
+      <select class="fx-field__control" id="gallery-scale"><option value="100">100%</option><option value="130">130%</option><option value="200">200%</option></select></label>
+  </header>
+  <div class="fx-shell" id="gallery-shell" data-nav="visible">
+    <nav class="fx-nav" aria-label="Gallery categories"><ul class="fx-nav__list" id="gallery-nav" role="list"></ul></nav>
+    <div class="fx-shell__main"><main id="main" tabindex="-1"></main></div>
+  </div>
+  <script type="module">
+    import { startGallery } from '../design/gallery/shell.js';
+    import { baseSections, basePages } from '../design/gallery/base-pages.js';
+    import { appPages, appFrame } from "./pages.js";
+    startGallery({ title: '{{APP_NAME}} design', sections: baseSections, pages: [...basePages, ...appPages], frame: appFrame });
+  </script>
+</body>
+</html>

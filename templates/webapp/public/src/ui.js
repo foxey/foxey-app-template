@@ -1,6 +1,7 @@
 import { h } from '../design/js/dom.js';
 import { icon } from '../design/js/icon.js';
 import { STATUS } from './data.js';
+import { isOnline } from '../design/js/connectivity.js';
 
 /** Status chip: icon and text always, colour only reinforces. */
 export function statusChip(status) {
@@ -39,4 +40,11 @@ export function emptyState(iconName, text) {
     h('div', { class: 'fx-empty__art' }, icon(iconName)),
     h('p', { class: 'fx-empty__text' }, text),
   );
+}
+
+/** The permanent offline notice (Info level, never dismissable, polite), or nothing when online. */
+export function connectionNotices() {
+  if (isOnline()) return [];
+  return [h('div', { class: 'fx-notice', role: 'status' }, icon('cloud-off'),
+    h('p', { class: 'fx-notice__text' }, 'Offline. Showing data saved on this device.'))];
 }

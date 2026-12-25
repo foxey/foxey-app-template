@@ -58,6 +58,12 @@ pick silently.
 - Spacing tokens: 4, 8, 16, 24, 32, 40 px (`--fx-space-xs` to `-xxl`). Page padding and card padding are 24 px.
 - Touch targets: 48 px minimum for an action, 56 px for a row or card that is one tap target. Put the target on the
   whole card (`.fx-card--link` with a stretched link), not on a small arrow.
+- **Compact form controls on wide landscape windows** (840 px and wider, landscape: desktop, tablet in landscape).
+  Buttons, the back row, icon buttons, fields, selects, switches, checkboxes and radios take the GitHub Primer sizes:
+  32 px controls, 40 px for a large button (`--fx-size-control-compact`, `-compact-large`), 14 px field text, 8 px
+  field corners. Buttons stay pills. On a touch screen the tap area of a compact button stays at least 44 px (an
+  invisible box around it) and fields stay 40 px with 16 px text, because iOS zooms into a focused field with smaller
+  text. Portrait windows and phones keep the 48 and 56 px sizes. Cards, rows, notices and navigation do not change.
 - Breakpoints (Material 3 window size classes): under 600 px is compact, 600 and up uses a navigation rail.
   Content is at most 1200 px wide and reading text at most 720 px.
 
@@ -160,6 +166,43 @@ in the free space. The text carries the meaning. Never an empty message without 
   keep them in one place when an app is translated. Dutch is the default language of the Trombone app family; set
   `<html lang>` to match your copy.
 - Say the same thing the same way everywhere (one term per concept).
+
+## Design gallery
+
+Every app keeps a design gallery at `/gallery/` that shows the design system and **every screen and state of the
+app** on synthetic data, in five categories: Tokens, Components, Details, Sections, Flows. A new screen or state gets
+a gallery page in the same change. Pages use the real views, never copies, and a fixture is made in the gallery and
+never sent anywhere. A sample shown among others (`#/all`) does not open dialogs, take focus or scroll the page by
+itself. The gallery is not deployed: in a web app it lives in `gallery/`, outside `public/` (the folder that is
+deployed), and the dev server mounts it at `/gallery/`; in a Compose app it is in the debug build only.
+
+## Compose
+
+The same rules for a Compose Multiplatform app made with `npm run create -- compose ...`. Each rule above maps to:
+
+| Rule | In Compose |
+|---|---|
+| Colour roles, never hex | `MaterialTheme.colorScheme.*`. The schemes are `FoxeyLightColors` and `FoxeyDarkColors` in the generated `ui/theme/FoxeyTokens.kt`; no dynamic (wallpaper) colour, so the brand is the same on every device. |
+| Status colours | `MaterialTheme.statusColors.due` (and `done`, `overdue`, `stale`, `pending`, `inverse`, `staleNotice`), each a `StatusColor(container, onContainer)` derived from the scheme by the generated `foxeyStatusColors`. Show a status with `StatusChip`: icon, text and colour together. |
+| Typography | `MaterialTheme.typography.*`, the stock Material 3 scale with Figtree from `composeResources/font`. No `sp` sizes in screens. Larger text comes from the system font scale; every screen reflows at 200%. |
+| Space, size, shape | `FoxeyDimens` (spacing, `Target` 48 dp, `Row` 56 dp, notice paddings) and `FoxeyShapes` (`Card`, `Notice`, `Chip`, `Field`, `Dialog`), generated. Buttons keep the Material 3 pill shape. |
+| Compact controls | `FoxeyTheme` provides `LocalControlSizes`: touch sizes by default, `CompactControlSizes` on a window of 840 dp and wider in landscape (`isCompactWindow`): 32 dp controls, 40 dp large ones, Primer's 6 dp button padding. `LocalMinimumInteractiveComponentSize` is 44 dp there, so the touch target stays large. Use `LocalControlSizes.current` for a control's min height and content padding, never `FoxeyDimens.Target` or `Row` directly. Cards and rows (`LinkRow`) keep their size. |
+| Theme and motion | `FoxeyTheme` is a `MaterialExpressiveTheme` with `MotionScheme.expressive()`. The host provides `LocalReduceMotion` from the system "remove animations" setting; under it a morph is an instant change. |
+| Expressive APIs | `ShortNavigationBar`, `LoadingIndicator` and the other Expressive components need a per-declaration `@OptIn(ExperimentalMaterial3ExpressiveApi::class)`. Recheck on every Material 3 upgrade. |
+| Icons | `Icons.Rounded.*` (`Icons.AutoMirrored.Rounded.*` where a mirrored variant exists). Decorative icons get `contentDescription = null`; an icon that carries meaning has a visible label. |
+| Logo | `AppMark` draws the generated `ImageVector` (`AppMarks.front` or `side`) in the three `LogoPalette` roles. `AppHeader` (mark and app name) is for full-screen flows only. |
+| Notices | `Notice(level, icon, text)`: Info, Caution, Critical, with polite or assertive live regions. |
+| Action feedback | `ActionController` with `ActionButton`: idle, pending (`LoadingIndicator`, button disabled), confirmed or saved on this device (Confirm haptic), failed (Reject haptic, inline error). The tick plays as soon as the result arrives, so it also plays when the screen swaps the button out because the action succeeded. Haptics follow `LocalHapticsEnabled`. |
+| Settings | `UserSettings` (shared interface), stored by the host: `PreferenceUserSettings` on SharedPreferences on Android, with a separate file for the gallery so it never changes the app's settings. `App` and `DesignGallery` provide it as `LocalUserSettings` and set `LocalHapticsEnabled` from it. Never keep a setting in `remember` or `rememberSaveable` only: it is lost when the page closes or the app restarts. |
+| Back | `BackRow` (arrow and visible label) plus `NavigationBackHandler` for system back. Never an icon-only back button. |
+| Layout | Main sections sit behind `ShortNavigationBar` with labels always shown; a full-screen page hides the bar. `FlowScaffold` anchors the actions of a flow. `LinkRow` is a card that is one tap target of at least 56 dp. `DetailRow` puts the label above the value. |
+| Strings | `composeResources/values/strings.xml` through `stringResource(Res.string.*)`, never inline in screens. |
+| Saved state | `rememberSaveable` holds names and ids only, never user data. |
+| Gallery | `DesignGallery` in `gallery/`, opened from the debug-only launcher entry "<app> design" (`androidApp/src/debug`). Same five categories and the Dark, Offline and Text size switches as the web galleries. |
+
+The generated files (`FoxeyTokens.kt`, `AppMarks.kt`, the launcher colours and foreground) come from
+`design/tokens/tokens.json` and `design/brand/` in the template repository (`npm run build:compose`). Change the tokens
+there, not in an app.
 
 ## Never
 

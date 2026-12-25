@@ -130,6 +130,9 @@
   --fx-radius-pill: 9999px;
   --fx-size-target: 3rem;
   --fx-size-row: 3.5rem;
+  --fx-size-control-compact: 2rem;
+  --fx-size-control-compact-large: 2.5rem;
+  --fx-size-target-coarse: 2.75rem;
   --fx-size-page-max: 75rem;
   --fx-size-reading-max: 45rem;
   --fx-size-nav-bar: 5rem;

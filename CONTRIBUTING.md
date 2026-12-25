@@ -24,10 +24,12 @@ npm run dev:webapp       # also dev:website and dev:spa
 
 | You change | Do this |
 |---|---|
-| a colour, size, shape or type value | edit `design/tokens/tokens.json`, run `npm run build`, commit the regenerated `design/css/tokens.css` |
+| a colour, size, shape or type value | edit `design/tokens/tokens.json`, run `npm run build`, commit the regenerated files (`design/css/tokens.css` and the Compose files in `templates/compose`) |
 | an icon | add the SVG to `design/icons/`, run `npm run build:icons` |
-| a logo | edit `design/brand/app-mark*.svg` (and the matching `app-icon*.svg`), run `npm run build:icons`, re-render the PNGs |
-| a component | edit `design/css/components.css`, add or update its section in `design/gallery/index.html` |
+| a logo | edit the app icon (`design/brand/app-icon.svg` or `app-icon-side.svg`, Inkscape works), then run `npm run build:brand` (macOS): it copies both icons' shapes into the theme-aware marks (`app-mark.svg`, `app-mark-side.svg`), re-renders the 512 and 192 PNGs and runs `npm run build` (sprite, Compose logo and launcher icon). A test fails when a mark and its icon drift apart. |
+| a Compose screen or component | edit `templates/compose/shared/src/commonMain/kotlin/__PACKAGE__/`, add a page or section to `gallery/DesignGallery.kt`, and build a generated app (`npm run create -- compose /tmp/x --name X`, then `./gradlew :androidApp:assembleDebug :androidApp:lintVitalRelease :shared:allTests` there) |
+| a component | edit `design/css/components.css`, add or update its sample in `design/gallery/base-pages.js` |
+| a template screen or state | edit the template, then add a page for it to `templates/<name>/gallery/pages.js` (the gallery stays outside `public/`) |
 | a template | edit `templates/<name>/public`; templates are plain files, `{{APP_NAME}}`, `{{APP_SLUG}}`, `{{APP_DESCRIPTION}}` and `{{YEAR}}` are filled in by `npm run create` |
 | a rule | edit `docs/design-language.md` |
 
@@ -41,11 +43,13 @@ Never edit `design/css/tokens.css` or `design/icons/sprite.svg` by hand; tests f
 - Every icon named in HTML or JS exists in the sprite. Every HTML page has `lang`, a title, a viewport, a `main`
   landmark and a skip link. Icon-only buttons have an accessible name.
 - Scaffolded apps have no leftover placeholders and every local link and import resolves.
+- Every gallery definition is valid, and every route (webapp, SPA) and HTML page (website) has a gallery page.
 
 ## Pull requests
 
 - One topic per pull request. Describe what changed and why, and say how you checked it.
-- Check the gallery and the template you touched in a browser: light and dark, 360 px wide, 200% font size and with
+- Open `#/all` in the gallery of the template you touched and check that nothing failed. Then look at the pages you
+  changed in a browser: light and dark, 360 px wide, 200% font size and with
   reduced motion. Automated checks do not replace this, and they cannot certify accessibility.
 - Keep the stack simple: plain HTML, CSS custom properties and ES modules, no framework and no build step for apps.
   A new runtime dependency needs a strong reason.

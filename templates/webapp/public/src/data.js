@@ -23,6 +23,9 @@ export const STATUS = {
 };
 
 export const getTask = (id) => tasks.find((t) => t.id === id);
+/** Replaces all tasks, for the design gallery and tests. */
+export const replaceTasks = (list) => tasks.splice(0, tasks.length, ...list);
+export { at as dayAt };
 export const setStatus = (id, status) => {
   const t = getTask(id);
   if (t) t.status = status;

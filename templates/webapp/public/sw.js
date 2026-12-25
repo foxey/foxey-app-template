@@ -10,6 +10,7 @@ const SHELL = [
   'css/app.css',
   'src/main.js',
   'src/router.js',
+  'src/routes.js',
   'src/data.js',
   'src/ui.js',
   'src/views/about.js',
@@ -39,6 +40,7 @@ const SHELL = [
   'design/js/action.js',
   'design/js/announce.js',
   'design/js/haptics.js',
+  'design/js/connectivity.js',
 ];
 
 self.addEventListener('install', (event) => {

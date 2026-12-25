@@ -1,0 +1,33 @@
+# The same versions as the Trombone app. Update them together.
+[versions]
+agp = "9.5.1"
+compileSdk = "37"
+# 26: the launcher icon is an adaptive icon only.
+minSdk = "26"
+kotlin = "2.4.21"
+composeMultiplatform = "1.12.2"
+# Material 3 for Compose Multiplatform is versioned separately; this is the version paired with 1.12.2.
+composeMaterial3 = "1.12.0-alpha03"
+# Last published material-icons-extended for Compose Multiplatform (no 1.12 line exists).
+composeMaterialIcons = "1.7.3"
+navigationevent = "1.0.0"
+activityCompose = "1.13.0"
+
+[libraries]
+compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeMultiplatform" }
+compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composeMultiplatform" }
+compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "composeMultiplatform" }
+compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "composeMultiplatform" }
+compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "composeMaterial3" }
+compose-material-icons-extended = { module = "org.jetbrains.compose.material:material-icons-extended", version.ref = "composeMaterialIcons" }
+androidx-navigationevent-compose = { module = "androidx.navigationevent:navigationevent-compose", version.ref = "navigationevent" }
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+
+[plugins]
+androidApplication = { id = "com.android.application", version.ref = "agp" }
+# AGP 9+: the shared KMP module uses the KMP-specific Android library plugin.
+androidKotlinMultiplatformLibrary = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
+composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

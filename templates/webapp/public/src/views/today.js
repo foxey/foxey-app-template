@@ -1,4 +1,5 @@
 import { h } from '../../design/js/dom.js';
+import { isOnline } from '../../design/js/connectivity.js';
 import { icon } from '../../design/js/icon.js';
 import { ActionController, ActionState } from '../../design/js/action.js';
 import { announce } from '../../design/js/announce.js';
@@ -37,7 +38,7 @@ export function markTask(task, done) {
   button.addEventListener('click', () =>
     controller.run(async () => {
       await new Promise((ok) => setTimeout(ok, 600)); // replace with the real request
-      const result = navigator.onLine ? 'confirmed' : 'saved';
+      const result = isOnline() ? 'confirmed' : 'saved';
       setStatus(task.id, result === 'saved' ? 'pending' : 'done');
       return result;
     }),
