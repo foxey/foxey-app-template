@@ -88,7 +88,7 @@ test('every HTML page has lang, title, viewport, a main landmark and a skip link
 });
 
 test('static website pages have exactly one h1', () => {
-  for (const f of walk(join(root, 'templates/website/public'), (p) => p.endsWith('.html'))) {
+  for (const f of walk(join(root, 'templates/website/public'), (p) => p.endsWith('.html') && !p.includes('/gallery/'))) {
     assert.equal((read(f).match(/<h1[ >]/g) ?? []).length, 1, relative(root, f));
   }
 });

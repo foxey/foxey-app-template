@@ -11,11 +11,12 @@ only needed for the tooling (token build, tests, dev server, scaffolding).
 
 | Path | What |
 |---|---|
-| `design/` | The design system: `tokens/tokens.json` (source), `css/` (generated tokens, base, components), `fonts/` (Figtree), `icons/` (Material Symbols Rounded and a sprite), `brand/` (placeholder mark and app icon), `js/` (theme, action feedback, announcements, haptics, icons) and `gallery/` (every token and component, with dark, offline and font-size switches) |
+| `design/` | The design system: `tokens/tokens.json` (source), `css/` (generated tokens, base, components), `fonts/` (Figtree), `icons/` (Material Symbols Rounded and a sprite), `brand/` (placeholder mark and app icon), `js/` (theme, action feedback, announcements, haptics, icons) and `gallery/` (the gallery shell and the design system's own samples) |
 | `templates/website` | Multi-page static site: header, hero, cards, about, contact form with inline validation, 404 |
 | `templates/spa` | Single-page app with a hash router that manages focus and the document title |
 | `templates/webapp` | Installable app shell: bottom bar on phones, rail from 600 px, offline notice, activity list, detail flow with anchored actions, settings, manifest and service worker |
 | `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md` | GPL-3.0-or-later, how to report a vulnerability, how to contribute |
+| `templates/*/public/gallery/` | A design gallery per template, like the Trombone design gallery: the design system plus every screen and state of that template on synthetic data (see below) |
 | `docs/design-language.md` | The rules (read this before designing a screen) |
 | `scripts/` | `create`, `build-tokens`, `build-icons`, `check-contrast`, `dev-server` |
 | `test/` | Token sync, contrast, no hex colours, icons exist, HTML landmarks, scaffold output, router, action controller |
@@ -23,8 +24,9 @@ only needed for the tooling (token build, tests, dev server, scaffolding).
 ## Use
 
 ```sh
-npm run dev:gallery            # http://127.0.0.1:5173/gallery/
-npm run dev:webapp             # also dev:website, dev:spa
+npm run dev:gallery            # design system only: http://127.0.0.1:5173/gallery/
+npm run dev:webapp             # app: http://127.0.0.1:5173/  gallery: http://127.0.0.1:5173/gallery/
+                               # also dev:website and dev:spa
 npm run create -- webapp ../my-app --name "My App" --description "What it does." [--logo side]
 cd ../my-app && npm run dev
 ```
@@ -32,6 +34,24 @@ cd ../my-app && npm run dev
 `create` copies the template and the whole `design/` folder into `public/design/`, adds the licences, the design
 language doc, a README, an `AGENTS.md` and a dev server. Serve over http: the icon sprite and ES modules do not work from `file://`.
 Inside this repo the templates show `{{APP_NAME}}` placeholders; they are filled in by `create`.
+
+## Design galleries
+
+Every template has a gallery at `/gallery/`, modelled on the Trombone design gallery:
+
+- Five categories behind a navigation bar with visible labels: **Tokens** and **Components** (the design system's
+  samples), **Details**, **Sections** and **Flows** (the template's own screens and states).
+- A fixed top row with **Dark**, **Offline** and **Text size** (100, 130, 200%) switches. They affect only the gallery.
+  Offline makes the real views behave as offline (`design/js/connectivity.js`), so a save ends as "saved on this device".
+- A page shows a real screen on synthetic data, with the bar hidden. "Back to <category>" and browser back return to
+  the same category at the same scroll position. In the webapp and SPA galleries, links inside a page open the linked
+  route in the same page, so a list row opens its detail page. The website gallery shows each HTML page in a frame and
+  produces form states by filling in and submitting the real form; nothing is sent.
+- `#/all` renders every sample one after the other, with a count of failures at the top: a quick check after a change.
+
+Apps created with `npm run create` keep their gallery. Add a page to `public/gallery/pages.js` for every new screen
+or state; the tests fail when a route (webapp, SPA) or an HTML page (website) has none. The gallery is a development
+tool: leave `public/gallery/` and `public/design/gallery/` out of a deployment. Its pages are marked `noindex`.
 
 ## Change the design
 

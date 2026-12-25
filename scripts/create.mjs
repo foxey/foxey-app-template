@@ -82,11 +82,11 @@ export function createApp({ template, target, name, description = 'A small, acce
   writeFileSync(join(out, '.gitignore'), 'node_modules/\n.DS_Store\n');
   writeFileSync(
     join(out, 'README.md'),
-    `# ${name}\n\n${description}\n\nCreated from foxey-app-template (${template}).\n\n## Run\n\n\`\`\`sh\nnpm run dev   # http://127.0.0.1:5173/\n\`\`\`\n\nThe design system is in \`public/design/\` (gallery at \`/design/gallery/\`). The rules are in \`docs/design-language.md\`.\nDo not edit \`public/design/css/tokens.css\` by hand; change tokens in the template repo and copy the design folder again.\n`,
+    `# ${name}\n\n${description}\n\nCreated from foxey-app-template (${template}).\n\n## Run\n\n\`\`\`sh\nnpm run dev   # app: http://127.0.0.1:5173/  design gallery: http://127.0.0.1:5173/gallery/\n\`\`\`\n\nThe design gallery shows the design system and every screen of this app on synthetic data. Add a page to \`public/gallery/pages.js\` for every new screen or state, and leave \`public/gallery/\` and \`public/design/gallery/\` out of a deployment. The design system is in \`public/design/\`. The rules are in \`docs/design-language.md\`.\nDo not edit \`public/design/css/tokens.css\` by hand; change tokens in the template repo and copy the design folder again.\n`,
   );
   writeFileSync(
     join(out, 'AGENTS.md'),
-    `# ${name}\n\nRead \`docs/design-language.md\` before creating or changing any UI, copy or test.\n\n- Colours only from \`--md-sys-color-*\` and \`--fx-status-*\` variables, sizes from \`--fx-*\` tokens. No hex values or fixed px font sizes in app CSS.\n- Use the \`fx-\` components from \`public/design/css/components.css\`. The gallery shows each one.\n- Every status has an icon and a text label. Every action has a visible label. Text reflows at 200%.\n- Never edit \`public/design/\`; update it from the template.\n`,
+    `# ${name}\n\nRead \`docs/design-language.md\` before creating or changing any UI, copy or test.\n\n- Colours only from \`--md-sys-color-*\` and \`--fx-status-*\` variables, sizes from \`--fx-*\` tokens. No hex values or fixed px font sizes in app CSS.\n- Use the \`fx-\` components from \`public/design/css/components.css\`. The gallery shows each one.\n- Every status has an icon and a text label. Every action has a visible label. Text reflows at 200%.\n- Every new screen or state gets a page in \`public/gallery/pages.js\`; check \`/gallery/#/all\` after a change.\n- Never edit \`public/design/\`; update it from the template.\n`,
   );
   return { out, slug };
 }

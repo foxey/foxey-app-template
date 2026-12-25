@@ -1,18 +1,10 @@
 import { icon } from '../design/js/icon.js';
 import { h } from '../design/js/dom.js';
+import { isOnline, onConnectivityChange } from '../design/js/connectivity.js';
 import { startRouter } from './router.js';
-import { home } from './views/home.js';
-import { components } from './views/components.js';
-import { about } from './views/about.js';
-import { notFound } from './views/not-found.js';
+import { routes, notFoundRoute } from './routes.js';
 
 const APP_NAME = '{{APP_NAME}}';
-
-const routes = [
-  { path: '/', title: 'Home', label: 'Home', view: home },
-  { path: '/components', title: 'Components', label: 'Components', view: components },
-  { path: '/about', title: 'About', label: 'About', view: about },
-];
 
 const nav = document.getElementById('nav');
 for (const r of routes) {
@@ -23,20 +15,17 @@ for (const r of routes) {
 const notices = document.getElementById('notices');
 function showConnection() {
   notices.replaceChildren(
-    ...(navigator.onLine
+    ...(isOnline()
       ? []
-      : [
-          h('div', { class: 'fx-notice', role: 'status' }, icon('cloud-off'), h('p', { class: 'fx-notice__text' }, 'Offline. Showing data saved on this device.')),
-        ]),
+      : [h('div', { class: 'fx-notice', role: 'status' }, icon('cloud-off'), h('p', { class: 'fx-notice__text' }, 'Offline. Showing data saved on this device.'))]),
   );
 }
-addEventListener('online', showConnection);
-addEventListener('offline', showConnection);
+onConnectivityChange(showConnection);
 showConnection();
 
 startRouter({
   routes,
-  notFound: { title: 'Page not found', view: notFound },
+  notFound: notFoundRoute,
   outlet: document.getElementById('main'),
   appName: APP_NAME,
   onChange: (route) => {

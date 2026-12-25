@@ -1,4 +1,5 @@
 import { h } from '../../design/js/dom.js';
+import { isOnline } from '../../design/js/connectivity.js';
 import { icon } from '../../design/js/icon.js';
 import { emptyState } from '../ui.js';
 
@@ -7,7 +8,7 @@ const MAX = 2000;
 /** Sending needs a connection: offline there is an instruction instead of a disabled form. */
 export function contact() {
   const heading = h('h1', { class: 'fx-type-headline-medium' }, 'Contact');
-  if (!navigator.onLine) {
+  if (!isOnline()) {
     return h('div', { class: 'fx-page' }, heading,
       h('div', { class: 'fx-notice fx-notice--caution', role: 'status' }, icon('cloud-off'),
         h('p', { class: 'fx-notice__text' }, 'Messages cannot be sent without a connection. Contact us by another way.')));

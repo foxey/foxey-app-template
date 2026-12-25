@@ -1,0 +1,35 @@
+/* Gallery chrome only. The samples use design/css; nothing here may be needed by an app. */
+.g-top {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fx-space-xs) var(--fx-space-md);
+  padding: var(--fx-space-sm) var(--fx-page-padding);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+.g-top__title { display: flex; align-items: center; gap: var(--fx-space-sm); margin-inline-end: auto; font-weight: 700; color: var(--md-sys-color-primary); }
+.g-top__title svg { inline-size: 2rem; block-size: 2rem; flex: none; }
+.g-top .fx-switch-row { min-block-size: var(--fx-size-target); gap: var(--fx-space-sm); }
+.g-top select.fx-field__control { inline-size: auto; min-block-size: var(--fx-size-target); padding-block: 0; }
+.g-top .fx-back[hidden] { display: none; }
+.g-category { padding-block: var(--fx-space-lg) var(--fx-space-xxl); }
+.g-section { display: flex; flex-direction: column; gap: var(--fx-space-md); padding-block: var(--fx-space-lg); border-block-end: 1px solid var(--md-sys-color-outline-variant); }
+.g-section:last-child { border-block-end: 0; }
+.g-page { min-block-size: 50vh; }
+.g-swatches { display: grid; gap: var(--fx-space-sm); grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+.g-swatch { border-radius: var(--fx-radius-card); border: 1px solid var(--md-sys-color-outline-variant); overflow: hidden; font-size: var(--md-sys-typescale-body-small-size); }
+.g-swatch__chip { block-size: 3rem; }
+.g-swatch__name { padding: var(--fx-space-xs) var(--fx-space-sm); }
+.g-swatch__name code { display: block; color: var(--md-sys-color-on-surface-variant); }
+.g-space { display: flex; align-items: center; gap: var(--fx-space-md); }
+.g-space__bar { block-size: 1rem; background: var(--md-sys-color-primary); border-radius: var(--fx-radius-pill); }
+.g-shape { display: grid; place-items: center; inline-size: 7rem; block-size: 5rem; background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-surface); font-size: var(--md-sys-typescale-label-medium-size); }
+.g-icons { display: grid; gap: var(--fx-space-sm); grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
+.g-icon { display: flex; align-items: center; gap: var(--fx-space-sm); min-inline-size: 0; font-size: var(--md-sys-typescale-body-small-size); color: var(--md-sys-color-on-surface-variant); }
+.g-icon .fx-icon { color: var(--md-sys-color-on-surface); }
+.g-icon code { overflow-wrap: anywhere; }
+.g-frame { display: block; inline-size: 100%; block-size: 80vh; border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--fx-radius-card); background: var(--md-sys-color-background); }

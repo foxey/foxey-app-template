@@ -338,6 +338,7 @@ textarea.fx-field__control { min-block-size: calc(var(--fx-size-row) * 2); resiz
   background: var(--md-sys-color-surface-container);
   color: var(--md-sys-color-on-surface-variant);
 }
+.fx-nav__list > li { flex: 1 1 0; min-inline-size: 0; }
 .fx-nav__list { display: flex; justify-content: space-around; margin: 0; padding: var(--fx-space-sm) var(--fx-space-sm) calc(var(--fx-space-sm) + env(safe-area-inset-bottom, 0px)); list-style: none; }
 .fx-nav__item {
   position: relative;
@@ -345,10 +346,12 @@ textarea.fx-field__control { min-block-size: calc(var(--fx-size-row) * 2); resiz
   flex-direction: column;
   align-items: center;
   gap: var(--fx-space-xs);
-  min-inline-size: 3.5rem;
   min-block-size: var(--fx-size-target);
-  padding: var(--fx-space-xs) var(--fx-space-sm);
+  padding: var(--fx-space-xs) 0;
   color: inherit;
+  /* Labels share the width evenly; a long word hyphenates (by the page language) instead of breaking anywhere. */
+  overflow-wrap: normal;
+  hyphens: auto;
   font-size: var(--md-sys-typescale-label-medium-size);
   line-height: var(--md-sys-typescale-label-medium-line);
   font-weight: 600;
