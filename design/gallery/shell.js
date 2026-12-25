@@ -11,7 +11,8 @@
 // A gallery is started with:
 //   startGallery({ title, sections, pages, frame })
 //   section: { id, category, title, render: () => Node }
-//   page:    { id, category, title, render: (ctx) => Node, routes?: true, path?: '/' }
+//   page:    { id, category, title, render: (ctx) => Node | Promise<Node>, routes?: true, path?: '/' }
+//            A Promise (a view that loads a library first) shows a loading indicator until it settles.
 //            ctx = { path, entered, preview }. With routes: true, links to '#/...' inside the page open that path in the same page
 //            (render gets the new ctx.path), so a list row opens its detail page like in the app.
 //   frame:   optional (node, page) => Node that wraps every page in the app's own chrome (for example its notices).
@@ -129,13 +130,31 @@ export function startGallery({ title, sections = [], pages = [], frame = (node) 
     h('div', { class: 'fx-notice fx-notice--critical', role: 'alert', 'data-gallery-failure': item.id }, icon('error'),
       h('p', { class: 'fx-notice__text' }, `"${item.title}" failed to render: ${error?.message ?? error}`));
 
+  // Pages that render asynchronously (a view that loads a library first) are collected here while #all renders, so
+  // its summary counts their failures too.
+  let pending = null;
+
+  /** Renders a sample. A render may return a Promise of a Node: then a loading indicator shows until it settles. */
   function renderSafely(item, ctx) {
+    let result;
     try {
-      return item.render(ctx);
+      result = item.render(ctx);
     } catch (error) {
       console.error(error);
       return failed(item, error);
     }
+    if (!result || typeof result.then !== 'function') return result;
+    const host = h('div', { 'data-gallery-async': item.id },
+      h('p', { role: 'status', class: 'fx-cluster' }, h('span', { class: 'fx-loading', 'aria-hidden': 'true' }), 'Loading'));
+    const settled = result.then(
+      (node) => host.replaceChildren(node),
+      (error) => {
+        console.error(error);
+        host.replaceChildren(failed(item, error));
+      },
+    );
+    pending?.push(settled);
+    return host;
   }
 
   function categoryView(id) {
@@ -188,6 +207,7 @@ export function startGallery({ title, sections = [], pages = [], frame = (node) 
 
   /** Every section and page one after the other, with a summary at the top: a quick render check. */
   function allView() {
+    pending = [];
     const summary = h('p', { class: 'fx-status', 'data-status': 'stale', role: 'status' });
     const body = h('div', { class: 'fx-container g-category' },
       h('h1', { class: 'fx-type-headline-medium' }, 'All samples'), summary);
@@ -197,10 +217,17 @@ export function startGallery({ title, sections = [], pages = [], frame = (node) 
         h('h2', { id: `all-${item.id}` }, isPage ? h('a', { href: `#/p/${item.id}` }, item.title) : item.title),
         isPage ? pageView(item, null, { preview: true }) : renderSafely(item, {})));
     }
-    const failures = body.querySelectorAll('[data-gallery-failure]').length;
-    summary.dataset.status = failures ? 'overdue' : 'done';
-    summary.replaceChildren(icon(failures ? 'warning' : 'check-circle'),
-      `${sections.length} sections and ${pages.length} pages rendered, ${failures} failed`);
+    const waiting = pending;
+    pending = null;
+    const report = () => {
+      const failures = body.querySelectorAll('[data-gallery-failure]').length;
+      summary.dataset.status = failures ? 'overdue' : 'done';
+      summary.replaceChildren(icon(failures ? 'warning' : 'check-circle'),
+        `${sections.length} sections and ${pages.length} pages rendered, ${failures} failed`);
+    };
+    summary.replaceChildren(h('span', { class: 'fx-loading', 'aria-hidden': 'true' }), 'Rendering');
+    // Count once every asynchronous page has settled (render failures become notices, so this never rejects).
+    Promise.all(waiting).then(report);
     return body;
   }
 
