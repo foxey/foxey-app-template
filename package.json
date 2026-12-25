@@ -1,6 +1,6 @@
 {
   "name": "foxey-app-template",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Starter templates (website, SPA, webapp, Compose Multiplatform) using the Trombone design language, theme and typography.",
