@@ -26,7 +26,7 @@ npm run dev:webapp       # also dev:website and dev:spa
 |---|---|
 | a colour, size, shape or type value | edit `design/tokens/tokens.json`, run `npm run build`, commit the regenerated files (`design/css/tokens.css` and the Compose files in `templates/compose`) |
 | an icon | add the SVG to `design/icons/`, run `npm run build:icons` |
-| a logo | edit `design/brand/app-mark*.svg` (and the matching `app-icon*.svg`), run `npm run build:icons` and `npm run build:compose`, re-render the PNGs |
+| a logo | edit the app icon (`design/brand/app-icon-side.svg`, Inkscape works), run `node scripts/mark-from-icon.mjs side` to copy its shapes into the theme-aware `app-mark-side.svg`, then `npm run build` and re-render the PNGs from the icon (192 and 512). A test fails when a mark and its icon drift apart. |
 | a Compose screen or component | edit `templates/compose/shared/src/commonMain/kotlin/__PACKAGE__/`, add a page or section to `gallery/DesignGallery.kt`, and build a generated app (`npm run create -- compose /tmp/x --name X`, then `./gradlew :androidApp:assembleDebug :androidApp:lintVitalRelease :shared:allTests` there) |
 | a component | edit `design/css/components.css`, add or update its sample in `design/gallery/base-pages.js` |
 | a template screen or state | edit the template, then add a page for it to `templates/<name>/public/gallery/pages.js` |
