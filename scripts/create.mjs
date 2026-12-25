@@ -3,7 +3,7 @@
 //   node scripts/create.mjs <website|spa|webapp|compose> <target-dir> --name "My App" [--description "One line."]
 //        [--logo front|side] [--package org.example.myapp]   (--package: compose only)
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync, statSync } from 'node:fs';
-import { dirname, extname, join, resolve } from 'node:path';
+import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -71,9 +71,18 @@ export function createApp({ template, target, name, description = 'A small, acce
   }
   mkdirSync(out, { recursive: true });
 
+  // public/ is what gets deployed: the app and the design system, without the gallery. The gallery lives in gallery/
+  // (its pages) and gallery/shell/ (the shared shell, design/gallery/ here); the dev server mounts them at /gallery/
+  // and /design/gallery/, so a deployment of public/ can never include it.
   const pub = join(out, 'public');
+  const gal = join(out, 'gallery');
+  const designGallery = join(repo, 'design', 'gallery');
   cpSync(join(repo, 'templates', template, 'public'), pub, { recursive: true });
-  cpSync(join(repo, 'design'), join(pub, 'design'), { recursive: true });
+  cpSync(join(repo, 'design'), join(pub, 'design'), { recursive: true, filter: (p) => p !== designGallery && !p.startsWith(designGallery + sep) });
+  cpSync(join(repo, 'templates', template, 'gallery'), gal, { recursive: true });
+  cpSync(designGallery, join(gal, 'shell'), { recursive: true });
+  // The shell's own index.html is the design-only gallery of this repository; an app uses gallery/index.html.
+  rmSync(join(gal, 'shell', 'index.html'));
   cpSync(join(repo, 'LICENSES'), join(out, 'LICENSES'), { recursive: true });
   cpSync(join(repo, 'LICENSE'), join(out, 'LICENSE'));
   mkdirSync(join(out, 'docs'));
@@ -84,8 +93,7 @@ export function createApp({ template, target, name, description = 'A small, acce
   if (logo === 'side') {
     // The side-view fox: point every page at its symbol and use its app icons for the manifest and touch icon.
     for (const size of [192, 512]) cpSync(join(pub, `design/brand/app-icon-side-${size}.png`), join(pub, `design/brand/app-icon-${size}.png`));
-    for (const file of walk(pub)) {
-      if (file.startsWith(join(pub, 'design')) || !TEXT.has(extname(file))) continue;
+    for (const file of appFiles(pub, gal)) {
       writeFileSync(file, readFileSync(file, 'utf8').replaceAll('sprite.svg#mark"', 'sprite.svg#mark-side"'));
     }
   }
@@ -93,25 +101,53 @@ export function createApp({ template, target, name, description = 'A small, acce
   const slug = slugify(name);
   const vars = { APP_NAME: name, APP_SLUG: slug, APP_DESCRIPTION: description, YEAR: String(new Date().getFullYear()) };
   const fill = (text) => text.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => vars[k] ?? m);
-  for (const file of walk(pub)) {
-    if (file.startsWith(join(pub, 'design'))) continue;
-    if (TEXT.has(extname(file))) writeFileSync(file, fill(readFileSync(file, 'utf8')));
-  }
+  for (const file of appFiles(pub, gal)) writeFileSync(file, fill(readFileSync(file, 'utf8')));
 
   writeFileSync(
     join(out, 'package.json'),
-    JSON.stringify({ name: slug, version: '0.1.0', private: true, license: 'GPL-3.0-or-later', type: 'module', scripts: { dev: 'node scripts/dev-server.mjs --root public' } }, null, 2) + '\n',
+    JSON.stringify({ name: slug, version: '0.1.0', private: true, license: 'GPL-3.0-or-later', type: 'module', scripts: { dev: DEV_SCRIPT } }, null, 2) + '\n',
   );
   writeFileSync(join(out, '.gitignore'), 'node_modules/\n.DS_Store\n');
   writeFileSync(
     join(out, 'README.md'),
-    `# ${name}\n\n${description}\n\nCreated from foxey-app-template (${template}).\n\n## Run\n\n\`\`\`sh\nnpm run dev   # app: http://127.0.0.1:5173/  design gallery: http://127.0.0.1:5173/gallery/\n\`\`\`\n\nThe design gallery shows the design system and every screen of this app on synthetic data. Add a page to \`public/gallery/pages.js\` for every new screen or state, and leave \`public/gallery/\` and \`public/design/gallery/\` out of a deployment. The design system is in \`public/design/\`. The rules are in \`docs/design-language.md\`.\nDo not edit \`public/design/css/tokens.css\` by hand; change tokens in the template repo and copy the design folder again.\n`,
+    `# ${name}
+
+${description}
+
+Created from foxey-app-template (${template}).
+
+## Run
+
+\`\`\`sh
+npm run dev   # app: http://127.0.0.1:5173/  design gallery: http://127.0.0.1:5173/gallery/
+\`\`\`
+
+## Layout
+
+- \`public/\`: the app. This is the folder to deploy. \`public/design/\` is the design system.
+- \`gallery/\`: the design gallery (the design system and every screen of this app on synthetic data). It is outside
+  \`public/\`, so a deployment never contains it; \`npm run dev\` mounts it at \`/gallery/\` and its shell
+  (\`gallery/shell/\`) at \`/design/gallery/\`. Add a page to \`gallery/pages.js\` for every new screen or state.
+
+The rules are in \`docs/design-language.md\`. Do not edit \`public/design/\` or \`gallery/shell/\` by hand: change them in
+the template repository and copy them again (\`design/\` without \`design/gallery/\` to \`public/design/\`, and
+\`design/gallery/\` to \`gallery/shell/\`).
+`,
   );
   writeFileSync(
     join(out, 'AGENTS.md'),
-    `# ${name}\n\nRead \`docs/design-language.md\` before creating or changing any UI, copy or test.\n\n- Colours only from \`--md-sys-color-*\` and \`--fx-status-*\` variables, sizes from \`--fx-*\` tokens. No hex values or fixed px font sizes in app CSS.\n- Use the \`fx-\` components from \`public/design/css/components.css\`. The gallery shows each one.\n- Every status has an icon and a text label. Every action has a visible label. Text reflows at 200%.\n- Every new screen or state gets a page in \`public/gallery/pages.js\`; check \`/gallery/#/all\` after a change.\n- Never edit \`public/design/\`; update it from the template.\n`,
+    `# ${name}\n\nRead \`docs/design-language.md\` before creating or changing any UI, copy or test.\n\n- Colours only from \`--md-sys-color-*\` and \`--fx-status-*\` variables, sizes from \`--fx-*\` tokens. No hex values or fixed px font sizes in app CSS.\n- Use the \`fx-\` components from \`public/design/css/components.css\`. The gallery shows each one.\n- Every status has an icon and a text label. Every action has a visible label. Text reflows at 200%.\n- Every new screen or state gets a page in \`gallery/pages.js\`; check \`/gallery/#/all\` after a change.\n- The gallery stays outside \`public/\` (only \`public/\` is deployed).\n- Never edit \`public/design/\` or \`gallery/shell/\`; update them from the template.\n`,
   );
   return { out, slug };
+}
+
+/** Serves public/ with the gallery mounted, like the template repository's dev scripts. */
+export const DEV_SCRIPT = 'node scripts/dev-server.mjs --root public --mount /gallery=gallery --mount /design/gallery=gallery/shell';
+
+/** The app's own text files: public/ and gallery/, without the copied design system and gallery shell. */
+function appFiles(pub, gal) {
+  const skip = [join(pub, 'design') + sep, join(gal, 'shell') + sep];
+  return [...walk(pub), ...walk(gal)].filter((f) => TEXT.has(extname(f)) && !skip.some((s) => f.startsWith(s)));
 }
 
 /** The Compose Multiplatform starter: a Gradle project with the generated theme, components, app and gallery. */

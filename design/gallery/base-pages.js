@@ -1,5 +1,5 @@
 // Samples of the design system itself: tokens and components, plus two generic example pages. Every gallery includes
-// these; a template adds its own Sections, Details and Flows pages on top (see templates/*/public/gallery/pages.js).
+// these; a template adds its own Sections, Details and Flows pages on top (see templates/*/gallery/pages.js).
 //
 // The markup strings below are static, written here, and never contain data from outside the file.
 

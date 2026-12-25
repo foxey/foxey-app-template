@@ -18,7 +18,7 @@ only needed for the tooling (token build, tests, dev server, scaffolding).
 | `templates/webapp` | Installable app shell: bottom bar on phones, rail from 600 px, offline notice, activity list, detail flow with anchored actions, settings, manifest and service worker |
 | `templates/compose` | Compose Multiplatform app (Android target): Gradle project with the generated theme and logo, components, a bottom-bar shell with Today, Calendar, Contact and More, a detail page with an undo dialog, and a debug-only design gallery |
 | `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md` | GPL-3.0-or-later, how to report a vulnerability, how to contribute |
-| `templates/*/public/gallery/` | A design gallery per template, like the Trombone design gallery: the design system plus every screen and state of that template on synthetic data (see below) |
+| `templates/*/gallery/` | A design gallery per template, like the Trombone design gallery: the design system plus every screen and state of that template on synthetic data (see below) |
 | `docs/design-language.md` | The rules (read this before designing a screen) |
 | `scripts/` | `create`, `build-tokens`, `build-icons`, `check-contrast`, `dev-server` |
 | `test/` | Token sync, contrast, no hex colours, icons exist, HTML landmarks, scaffold output, router, action controller |
@@ -53,9 +53,18 @@ Every template has a gallery at `/gallery/`, modelled on the Trombone design gal
   produces form states by filling in and submitting the real form; nothing is sent.
 - `#/all` renders every sample one after the other, with a count of failures at the top: a quick check after a change.
 
-Apps created with `npm run create` keep their gallery. Add a page to `public/gallery/pages.js` for every new screen
-or state; the tests fail when a route (webapp, SPA) or an HTML page (website) has none. The gallery is a development
-tool: leave `public/gallery/` and `public/design/gallery/` out of a deployment. Its pages are marked `noindex`.
+Apps created with `npm run create` keep their gallery, **outside `public/`**, so deploying `public/` never includes it:
+
+```
+public/          the app and public/design/ (deployed)
+gallery/         index.html and pages.js: this app's gallery pages (not deployed)
+gallery/shell/   the shared gallery shell, a copy of design/gallery/
+```
+
+`npm run dev` mounts `gallery/` at `/gallery/` and `gallery/shell/` at `/design/gallery/`, so the URLs and relative
+imports are the same as if it were inside `public/`. Add a page to `gallery/pages.js` for every new screen or state;
+the tests fail when a route (webapp, SPA) or an HTML page (website) has none, and when `public/` contains a gallery
+file. The gallery pages are also marked `noindex`.
 
 ## Compose Multiplatform
 

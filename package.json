@@ -14,9 +14,9 @@
     "check:contrast": "node scripts/check-contrast.mjs",
     "test": "node --test test/*.test.mjs",
     "dev:gallery": "node scripts/dev-server.mjs --root design",
-    "dev:website": "node scripts/dev-server.mjs --root templates/website/public --mount /design=design",
-    "dev:spa": "node scripts/dev-server.mjs --root templates/spa/public --mount /design=design",
-    "dev:webapp": "node scripts/dev-server.mjs --root templates/webapp/public --mount /design=design",
+    "dev:website": "node scripts/dev-server.mjs --root templates/website/public --mount /design=design --mount /gallery=templates/website/gallery",
+    "dev:spa": "node scripts/dev-server.mjs --root templates/spa/public --mount /design=design --mount /gallery=templates/spa/gallery",
+    "dev:webapp": "node scripts/dev-server.mjs --root templates/webapp/public --mount /design=design --mount /gallery=templates/webapp/gallery",
     "create": "node scripts/create.mjs",
     "build:compose": "node scripts/build-compose.mjs"
   },

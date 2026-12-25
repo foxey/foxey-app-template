@@ -8,12 +8,13 @@
   <title>{{APP_NAME}} design gallery</title>
   <link rel="stylesheet" href="../design/css/design.css">
   <link rel="stylesheet" href="../design/gallery/gallery.css">
-  <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../css/site.css">
   <link rel="icon" href="../design/brand/app-mark.svg" type="image/svg+xml">
 </head>
 <body>
-  <!-- Development tool: the design system and every screen of this app on synthetic data. Leave it out of a
-       deployment (delete public/gallery/ and public/design/gallery/). -->
+  <!-- Development tool: the design system and every screen of this app on synthetic data. It lives outside public/,
+       so a deployment of public/ never contains it; the dev server mounts it at /gallery/. -->
+
   <a class="fx-skip-link" href="#main">Skip to content</a>
   <header class="g-top">
     <a class="fx-back" id="gallery-back" href="#/c/tokens" hidden><svg class="fx-icon" aria-hidden="true"><use href="../design/icons/sprite.svg#icon-arrow-back"/></svg><span>Back</span></a>
@@ -30,8 +31,8 @@
   <script type="module">
     import { startGallery } from '../design/gallery/shell.js';
     import { baseSections, basePages } from '../design/gallery/base-pages.js';
-    import { appPages, appFrame } from './pages.js';
-    startGallery({ title: '{{APP_NAME}} design', sections: baseSections, pages: [...basePages, ...appPages], frame: appFrame });
+    import { appPages } from "./pages.js";
+    startGallery({ title: '{{APP_NAME}} design', sections: baseSections, pages: [...basePages, ...appPages] });
   </script>
 </body>
 </html>

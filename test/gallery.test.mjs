@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { after } from 'node:test';
-import { root, walk } from './helpers.mjs';
+import { root, servedTree, walk } from './helpers.mjs';
 import { createApp } from '../scripts/create.mjs';
 import { validateGallery, parseGalleryHash, CATEGORIES } from '../design/gallery/shell.js';
 import { baseSections, basePages } from '../design/gallery/base-pages.js';
@@ -16,11 +16,23 @@ import { match } from '../templates/webapp/public/src/router.js';
 const tmp = mkdtempSync(join(tmpdir(), 'fx-gallery-'));
 after(() => rmSync(tmp, { recursive: true, force: true }));
 const apps = {};
+const served = {};
 for (const name of ['webapp', 'spa', 'website']) {
-  apps[name] = join(tmp, name, 'public');
-  createApp({ template: name, target: join(tmp, name), name: 'Gallery Test' });
+  apps[name] = join(tmp, name);
+  createApp({ template: name, target: apps[name], name: 'Gallery Test' });
+  served[name] = servedTree(apps[name]);
 }
-const load = (name, file) => import(pathToFileURL(join(apps[name], file)).href);
+after(() => Object.values(served).forEach((d) => rmSync(d, { recursive: true, force: true })));
+const load = (name, file) => import(pathToFileURL(join(served[name], file)).href);
+
+for (const name of ['webapp', 'spa', 'website']) {
+  test(`${name}: public/ (what is deployed) contains no gallery`, () => {
+    const pub = join(apps[name], 'public');
+    const hits = walk(pub, () => true).filter((f) => /[\\/]gallery([\\/]|$)/.test(relative(pub, f)));
+    assert.deepEqual(hits, []);
+    assert.ok(readFileSync(join(apps[name], 'package.json'), 'utf8').includes('--mount /gallery=gallery --mount /design/gallery=gallery/shell'));
+  });
+}
 
 const galleries = {
   design: { sections: baseSections, pages: basePages },
@@ -69,7 +81,7 @@ for (const name of ['webapp', 'spa']) {
 test('website: every page has a gallery page', () => {
   const dir = join(root, 'templates/website/public');
   const srcs = new Set(galleries.website.map((p) => p.src));
-  for (const f of walk(dir, (p) => p.endsWith('.html') && !p.includes('/gallery/'))) {
+  for (const f of walk(dir, (p) => p.endsWith('.html'))) {
     assert.ok(srcs.has(relative(dir, f)), `no gallery page for ${relative(dir, f)}`);
   }
 });

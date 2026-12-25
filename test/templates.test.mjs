@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { root, walk } from './helpers.mjs';
+import { root, servedTree, walk } from './helpers.mjs';
 import { createApp, slugify, TEMPLATES } from '../scripts/create.mjs';
 import { startServer } from '../scripts/dev-server.mjs';
 
@@ -25,18 +25,24 @@ for (const template of TEMPLATES.filter((t) => t !== 'compose')) {
       for (const f of walk(target, (p) => /\.(html|js|json|webmanifest|md|css)$/.test(p))) {
         assert.doesNotMatch(read(f), /\{\{[A-Z_]+\}\}/, `${relative(target, f)} still has a placeholder`);
       }
-      for (const f of walk(pub, (p) => p.endsWith('.html'))) {
-        for (const m of read(f).matchAll(/(?:href|src)="([^"#:]+)(?:#[^"]*)?"/g)) {
-          const ref = m[1];
-          if (ref.startsWith('/') || ref.startsWith('mailto')) continue;
-          assert.ok(existsSync(join(dirname(f), ref)), `${relative(target, f)} -> ${ref}`);
+      // Links and imports are checked in the tree as `npm run dev` serves it (the gallery is mounted at /gallery/ and
+      // /design/gallery/), so the gallery's references are checked too.
+      const served = servedTree(target);
+      try {
+        for (const f of walk(served, (p) => p.endsWith('.html'))) {
+          for (const m of read(f).matchAll(/(?:href|src)="([^"#:]+)(?:#[^"]*)?"/g)) {
+            const ref = m[1];
+            if (ref.startsWith('/') || ref.startsWith('mailto')) continue;
+            assert.ok(existsSync(join(dirname(f), ref)), `${relative(served, f)} -> ${ref}`);
+          }
         }
-      }
-      // Relative imports inside JS must resolve too.
-      for (const f of walk(pub, (p) => p.endsWith('.js') && !p.includes('/design/gallery/'))) {
-        for (const m of read(f).matchAll(/from '(\.[^']+)'/g)) {
-          assert.ok(existsSync(join(dirname(f), m[1])), `${relative(target, f)} imports ${m[1]}`);
+        for (const f of walk(served, (p) => p.endsWith('.js'))) {
+          for (const m of read(f).matchAll(/from '(\.[^']+)'/g)) {
+            assert.ok(existsSync(join(dirname(f), m[1])), `${relative(served, f)} imports ${m[1]}`);
+          }
         }
+      } finally {
+        rmSync(served, { recursive: true, force: true });
       }
       assert.ok(existsSync(join(target, 'docs/design-language.md')));
       assert.ok(existsSync(join(target, 'LICENSES/Figtree-OFL.txt')));

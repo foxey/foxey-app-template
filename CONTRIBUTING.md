@@ -29,7 +29,7 @@ npm run dev:webapp       # also dev:website and dev:spa
 | a logo | edit the app icon (`design/brand/app-icon-side.svg`, Inkscape works), run `node scripts/mark-from-icon.mjs side` to copy its shapes into the theme-aware `app-mark-side.svg`, then `npm run build` and re-render the PNGs from the icon (192 and 512). A test fails when a mark and its icon drift apart. |
 | a Compose screen or component | edit `templates/compose/shared/src/commonMain/kotlin/__PACKAGE__/`, add a page or section to `gallery/DesignGallery.kt`, and build a generated app (`npm run create -- compose /tmp/x --name X`, then `./gradlew :androidApp:assembleDebug :androidApp:lintVitalRelease :shared:allTests` there) |
 | a component | edit `design/css/components.css`, add or update its sample in `design/gallery/base-pages.js` |
-| a template screen or state | edit the template, then add a page for it to `templates/<name>/public/gallery/pages.js` |
+| a template screen or state | edit the template, then add a page for it to `templates/<name>/gallery/pages.js` (the gallery stays outside `public/`) |
 | a template | edit `templates/<name>/public`; templates are plain files, `{{APP_NAME}}`, `{{APP_SLUG}}`, `{{APP_DESCRIPTION}}` and `{{YEAR}}` are filled in by `npm run create` |
 | a rule | edit `docs/design-language.md` |
 

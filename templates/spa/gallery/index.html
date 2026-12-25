@@ -12,8 +12,9 @@
   <link rel="icon" href="../design/brand/app-mark.svg" type="image/svg+xml">
 </head>
 <body>
-  <!-- Development tool: the design system and every screen of this app on synthetic data. Leave it out of a
-       deployment (delete public/gallery/ and public/design/gallery/). -->
+  <!-- Development tool: the design system and every screen of this app on synthetic data. It lives outside public/,
+       so a deployment of public/ never contains it; the dev server mounts it at /gallery/. -->
+
   <a class="fx-skip-link" href="#main">Skip to content</a>
   <header class="g-top">
     <a class="fx-back" id="gallery-back" href="#/c/tokens" hidden><svg class="fx-icon" aria-hidden="true"><use href="../design/icons/sprite.svg#icon-arrow-back"/></svg><span>Back</span></a>

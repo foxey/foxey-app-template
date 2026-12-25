@@ -173,7 +173,8 @@ Every app keeps a design gallery at `/gallery/` that shows the design system and
 app** on synthetic data, in five categories: Tokens, Components, Details, Sections, Flows. A new screen or state gets
 a gallery page in the same change. Pages use the real views, never copies, and a fixture is made in the gallery and
 never sent anywhere. A sample shown among others (`#/all`) does not open dialogs, take focus or scroll the page by
-itself. The gallery is not deployed.
+itself. The gallery is not deployed: in a web app it lives in `gallery/`, outside `public/` (the folder that is
+deployed), and the dev server mounts it at `/gallery/`; in a Compose app it is in the debug build only.
 
 ## Compose
 
