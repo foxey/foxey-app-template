@@ -169,6 +169,32 @@ a gallery page in the same change. Pages use the real views, never copies, and a
 never sent anywhere. A sample shown among others (`#/all`) does not open dialogs, take focus or scroll the page by
 itself. The gallery is not deployed.
 
+## Compose
+
+The same rules for a Compose Multiplatform app made with `npm run create -- compose ...`. Each rule above maps to:
+
+| Rule | In Compose |
+|---|---|
+| Colour roles, never hex | `MaterialTheme.colorScheme.*`. The schemes are `FoxeyLightColors` and `FoxeyDarkColors` in the generated `ui/theme/FoxeyTokens.kt`; no dynamic (wallpaper) colour, so the brand is the same on every device. |
+| Status colours | `MaterialTheme.statusColors.due` (and `done`, `overdue`, `stale`, `pending`, `inverse`, `staleNotice`), each a `StatusColor(container, onContainer)` derived from the scheme by the generated `foxeyStatusColors`. Show a status with `StatusChip`: icon, text and colour together. |
+| Typography | `MaterialTheme.typography.*`, the stock Material 3 scale with Figtree from `composeResources/font`. No `sp` sizes in screens. Larger text comes from the system font scale; every screen reflows at 200%. |
+| Space, size, shape | `FoxeyDimens` (spacing, `Target` 48 dp, `Row` 56 dp, notice paddings) and `FoxeyShapes` (`Card`, `Notice`, `Chip`, `Field`, `Dialog`), generated. Buttons keep the Material 3 pill shape. |
+| Theme and motion | `FoxeyTheme` is a `MaterialExpressiveTheme` with `MotionScheme.expressive()`. The host provides `LocalReduceMotion` from the system "remove animations" setting; under it a morph is an instant change. |
+| Expressive APIs | `ShortNavigationBar`, `LoadingIndicator` and the other Expressive components need a per-declaration `@OptIn(ExperimentalMaterial3ExpressiveApi::class)`. Recheck on every Material 3 upgrade. |
+| Icons | `Icons.Rounded.*` (`Icons.AutoMirrored.Rounded.*` where a mirrored variant exists). Decorative icons get `contentDescription = null`; an icon that carries meaning has a visible label. |
+| Logo | `AppMark` draws the generated `ImageVector` (`AppMarks.front` or `side`) in the three `LogoPalette` roles. `AppHeader` (mark and app name) is for full-screen flows only. |
+| Notices | `Notice(level, icon, text)`: Info, Caution, Critical, with polite or assertive live regions. |
+| Action feedback | `ActionController` with `ActionButton`: idle, pending (`LoadingIndicator`, button disabled), confirmed or saved on this device (Confirm haptic), failed (Reject haptic, inline error). Haptics follow `LocalHapticsEnabled`. |
+| Back | `BackRow` (arrow and visible label) plus `NavigationBackHandler` for system back. Never an icon-only back button. |
+| Layout | Main sections sit behind `ShortNavigationBar` with labels always shown; a full-screen page hides the bar. `FlowScaffold` anchors the actions of a flow. `LinkRow` is a card that is one tap target of at least 56 dp. `DetailRow` puts the label above the value. |
+| Strings | `composeResources/values/strings.xml` through `stringResource(Res.string.*)`, never inline in screens. |
+| Saved state | `rememberSaveable` holds names and ids only, never user data. |
+| Gallery | `DesignGallery` in `gallery/`, opened from the debug-only launcher entry "<app> design" (`androidApp/src/debug`). Same five categories and the Dark, Offline and Text size switches as the web galleries. |
+
+The generated files (`FoxeyTokens.kt`, `AppMarks.kt`, the launcher colours and foreground) come from
+`design/tokens/tokens.json` and `design/brand/` in the template repository (`npm run build:compose`). Change the tokens
+there, not in an app.
+
 ## Never
 
 - Hard-coded colours, hex values or px font sizes in app CSS.

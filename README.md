@@ -1,6 +1,7 @@
 # foxey-app-template
 
-Starter templates for websites, single-page apps and installable web apps that look and behave like the
+Starter templates for websites, single-page apps, installable web apps and Compose Multiplatform apps that look
+and behave like the
 Trombone Android app: the same teal and purple Material 3 palette (light and dark), the
 Figtree typeface, the same shapes, spacing, status colours, notices, navigation and accessibility rules.
 
@@ -15,6 +16,7 @@ only needed for the tooling (token build, tests, dev server, scaffolding).
 | `templates/website` | Multi-page static site: header, hero, cards, about, contact form with inline validation, 404 |
 | `templates/spa` | Single-page app with a hash router that manages focus and the document title |
 | `templates/webapp` | Installable app shell: bottom bar on phones, rail from 600 px, offline notice, activity list, detail flow with anchored actions, settings, manifest and service worker |
+| `templates/compose` | Compose Multiplatform app (Android target): Gradle project with the generated theme and logo, components, a bottom-bar shell with Today, Calendar, Contact and More, a detail page with an undo dialog, and a debug-only design gallery |
 | `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md` | GPL-3.0-or-later, how to report a vulnerability, how to contribute |
 | `templates/*/public/gallery/` | A design gallery per template, like the Trombone design gallery: the design system plus every screen and state of that template on synthetic data (see below) |
 | `docs/design-language.md` | The rules (read this before designing a screen) |
@@ -28,6 +30,7 @@ npm run dev:gallery            # design system only: http://127.0.0.1:5173/galle
 npm run dev:webapp             # app: http://127.0.0.1:5173/  gallery: http://127.0.0.1:5173/gallery/
                                # also dev:website and dev:spa
 npm run create -- webapp ../my-app --name "My App" --description "What it does." [--logo side]
+npm run create -- compose ../my-app --name "My App" [--package org.example.myapp] [--logo side]
 cd ../my-app && npm run dev
 ```
 
@@ -53,10 +56,30 @@ Apps created with `npm run create` keep their gallery. Add a page to `public/gal
 or state; the tests fail when a route (webapp, SPA) or an HTML page (website) has none. The gallery is a development
 tool: leave `public/gallery/` and `public/design/gallery/` out of a deployment. Its pages are marked `noindex`.
 
+## Compose Multiplatform
+
+`npm run create -- compose <dir> --name "My App"` makes a Kotlin Multiplatform project with Compose Multiplatform and
+an Android target, on the same versions as the Trombone app (Kotlin 2.4.21, Compose Multiplatform 1.12.2, material3
+1.12.0-alpha03, AGP 9.5.1, Gradle 9.9.1, minSdk 26). `--package` sets the package and application id (default
+`org.fokke.<name>`). Then:
+
+```sh
+cd <dir>
+./gradlew :androidApp:assembleDebug :shared:allTests   # JDK 17 and the Android SDK needed
+```
+
+- The theme (`FoxeyTokens.kt`: colour schemes, status colours, dimens, shapes), the logo (`AppMarks.kt`, drawn in
+  theme roles) and the launcher icon are generated from the same `design/tokens/tokens.json` and `design/brand/` as
+  the web templates (`npm run build:compose`), so web and Compose apps share one design.
+- Figtree is copied from `design/fonts/` into `composeResources`.
+- Debug builds have a second launcher entry, "<app> design", with the design gallery. Release builds do not.
+- `docs/design-language.md`, section "Compose", maps every rule to its Compose API.
+
 ## Change the design
 
 1. Edit `design/tokens/tokens.json`.
-2. `npm run build` (regenerates `design/css/tokens.css` and the icon sprite).
+2. `npm run build` (regenerates `design/css/tokens.css`, the icon sprite and the Compose theme, logo and launcher
+   icon in `templates/compose`).
 3. `npm test` (includes the contrast check for every pairing the components use).
 
 To add an icon, download its SVG from Material Symbols Rounded into `design/icons/` and run `npm run build:icons`.

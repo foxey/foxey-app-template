@@ -17,7 +17,7 @@ function scaffold(template, name = 'Test App') {
   return { dir, target };
 }
 
-for (const template of TEMPLATES) {
+for (const template of TEMPLATES.filter((t) => t !== 'compose')) {
   test(`${template}: scaffold fills every placeholder and every local link and script resolves`, () => {
     const { dir, target } = scaffold(template);
     try {

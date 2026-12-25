@@ -3,12 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Starter templates (website, SPA, webapp) using the Trombone design language, theme and typography.",
+  "description": "Starter templates (website, SPA, webapp, Compose Multiplatform) using the Trombone design language, theme and typography.",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
-    "build": "node scripts/build-tokens.mjs && node scripts/build-icons.mjs",
+    "build": "node scripts/build-tokens.mjs && node scripts/build-icons.mjs && node scripts/build-compose.mjs",
     "build:tokens": "node scripts/build-tokens.mjs",
     "build:icons": "node scripts/build-icons.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
@@ -17,7 +17,8 @@
     "dev:website": "node scripts/dev-server.mjs --root templates/website/public --mount /design=design",
     "dev:spa": "node scripts/dev-server.mjs --root templates/spa/public --mount /design=design",
     "dev:webapp": "node scripts/dev-server.mjs --root templates/webapp/public --mount /design=design",
-    "create": "node scripts/create.mjs"
+    "create": "node scripts/create.mjs",
+    "build:compose": "node scripts/build-compose.mjs"
   },
   "license": "GPL-3.0-or-later",
   "author": "Michiel Fokke"

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- All UI text lives here, never inline. Add values-<lang>/strings.xml for a translation. -->
+<resources>
+    <string name="app_name">{{APP_NAME}}</string>
+    <string name="logo_description">{{APP_NAME}} logo</string>
+    <string name="nav_today">Today</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_contact">Contact</string>
+    <string name="nav_more">More</string>
+    <string name="back">Back</string>
+    <string name="offline_notice">Offline. Showing data saved on this device.</string>
+    <string name="today_nothing">Nothing planned for today.</string>
+    <string name="today_overdue_count">%1$d overdue below</string>
+    <string name="status_due">Not done yet</string>
+    <string name="status_done">Done</string>
+    <string name="status_overdue">Overdue</string>
+    <string name="status_pending">Saved on this device, not sent</string>
+    <string name="mark_done">Mark as done</string>
+    <string name="mark_pending">Saving</string>
+    <string name="mark_confirmed">Done</string>
+    <string name="mark_saved">Saved on this device, not sent yet</string>
+    <string name="mark_failed">Not saved. Nothing changed. Try again.</string>
+    <string name="undo">Undo</string>
+    <string name="undo_title">Undo?</string>
+    <string name="undo_text">This marks the task as not done again.</string>
+    <string name="undo_confirm">Yes, undo</string>
+    <string name="cancel">Cancel</string>
+    <string name="task_title">Task</string>
+    <string name="row_date">Date</string>
+    <string name="row_note">Note</string>
+    <string name="calendar_empty">No activities</string>
+    <string name="contact_empty">No messages yet</string>
+    <string name="contact_offline">Messages cannot be sent without a connection. Contact us by another way.</string>
+    <string name="more_settings">Settings</string>
+    <string name="more_settings_detail">Haptics</string>
+    <string name="more_about">About this app</string>
+    <string name="more_about_detail">Version and licences</string>
+    <string name="settings_haptics">Haptics</string>
+    <string name="settings_haptics_detail">A short vibration when something is saved or fails.</string>
+    <string name="about_version">Version</string>
+    <string name="about_licence">Licence</string>
+    <string name="about_licence_value">GPL-3.0-or-later. Figtree: SIL OFL 1.1. Icons: Apache 2.0.</string>
+</resources>

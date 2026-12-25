@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // Scaffolds a new app from a template.
-//   node scripts/create.mjs <website|spa|webapp> <target-dir> --name "My App" [--description "One line."] [--logo front|side]
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
+//   node scripts/create.mjs <website|spa|webapp|compose> <target-dir> --name "My App" [--description "One line."]
+//        [--logo front|side] [--package org.example.myapp]   (--package: compose only)
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync, statSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const TEMPLATES = ['website', 'spa', 'webapp'];
-const TEXT = new Set(['.html', '.js', '.json', '.webmanifest', '.md', '.css', '.txt']);
+export const TEMPLATES = ['website', 'spa', 'webapp', 'compose'];
+const TEXT = new Set(['.html', '.js', '.json', '.webmanifest', '.md', '.css', '.txt', '.kt', '.kts', '.xml', '.toml', '.properties']);
 
 export function slugify(name) {
   return name
@@ -39,13 +40,35 @@ function walk(dir) {
   });
 }
 
-export function createApp({ template, target, name, description = 'A small, accessible app.', logo = 'front' }) {
+const KOTLIN_KEYWORDS = new Set(['as', 'break', 'class', 'continue', 'do', 'else', 'false', 'for', 'fun', 'if', 'in',
+  'interface', 'is', 'null', 'object', 'package', 'return', 'super', 'this', 'throw', 'true', 'try', 'typealias',
+  'typeof', 'val', 'var', 'when', 'while']);
+
+/** A Java/Kotlin package and Android application id: at least two lowercase segments, no keywords. */
+export function validatePackage(pkg) {
+  if (!/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test(pkg ?? '') || pkg.split('.').some((p) => KOTLIN_KEYWORDS.has(p))) {
+    throw new Error('--package must look like org.example.myapp: lowercase segments of letters, digits or _, no Kotlin keyword');
+  }
+}
+
+/** Default package for a compose app: org.fokke.<slug without separators>. */
+export const defaultPackage = (slug) => `org.fokke.${slug.replace(/[^a-z0-9]/g, '') || 'app'}`.replace(/\.(\d)/, '.app$1');
+
+export function createApp({ template, target, name, description = 'A small, accessible app.', logo = 'front', pkg }) {
   if (!['front', 'side'].includes(logo)) throw new Error('--logo must be front or side');
   if (!TEMPLATES.includes(template)) throw new Error(`Template must be one of: ${TEMPLATES.join(', ')}`);
   validateName(name);
   validateDescription(description);
+  if (pkg !== undefined && template !== 'compose') throw new Error('--package is for the compose template only');
   const out = resolve(target);
   if (existsSync(out) && readdirSync(out).length) throw new Error(`${out} exists and is not empty`);
+  if (template === 'compose') {
+    const slug = slugify(name);
+    const pkgName = pkg ?? defaultPackage(slug);
+    validatePackage(pkgName);
+    mkdirSync(out, { recursive: true });
+    return createCompose({ out, name, description, logo, pkg: pkgName, slug });
+  }
   mkdirSync(out, { recursive: true });
 
   const pub = join(out, 'public');
@@ -91,6 +114,84 @@ export function createApp({ template, target, name, description = 'A small, acce
   return { out, slug };
 }
 
+/** The Compose Multiplatform starter: a Gradle project with the generated theme, components, app and gallery. */
+function createCompose({ out, name, description, logo, pkg, slug }) {
+  const src = join(repo, 'templates/compose');
+  const skip = (p) => /[\\/](build|\.gradle|\.kotlin|\.idea)([\\/]|$)/.test(p.slice(src.length));
+  cpSync(src, out, { recursive: true, filter: (p) => !skip(p) });
+
+  // __PACKAGE__ folders become the package path.
+  const pkgPath = pkg.split('.');
+  for (const dir of walkDirs(out).filter((d) => d.endsWith('__PACKAGE__')).sort((a, b) => b.length - a.length)) {
+    const dest = join(dirname(dir), ...pkgPath);
+    mkdirSync(dirname(dest), { recursive: true });
+    renameSync(dir, dest);
+  }
+
+  // Figtree from the design system, the chosen launcher foreground.
+  const fontDir = join(out, 'shared/src/commonMain/composeResources/font');
+  mkdirSync(fontDir, { recursive: true });
+  for (const f of readdirSync(join(repo, 'design/fonts'))) cpSync(join(repo, 'design/fonts', f), join(fontDir, f));
+  const drawable = join(out, 'androidApp/src/main/res/drawable');
+  renameSync(join(drawable, `ic_launcher_foreground_${logo}.xml`), join(drawable, 'ic_launcher_foreground.xml'));
+  rmSync(join(drawable, `ic_launcher_foreground_${logo === 'front' ? 'side' : 'front'}.xml`));
+
+  const vars = { APP_NAME: name, APP_SLUG: slug, APP_DESCRIPTION: description, PACKAGE: pkg, LOGO: logo === 'side' ? 'Side' : 'Front', YEAR: String(new Date().getFullYear()) };
+  const fill = (text) => text.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => vars[k] ?? m);
+  for (const file of walk(out)) if (TEXT.has(extname(file))) writeFileSync(file, fill(readFileSync(file, 'utf8')));
+
+  cpSync(join(repo, 'LICENSES'), join(out, 'LICENSES'), { recursive: true });
+  cpSync(join(repo, 'LICENSE'), join(out, 'LICENSE'));
+  mkdirSync(join(out, 'docs'), { recursive: true });
+  cpSync(join(repo, 'docs/design-language.md'), join(out, 'docs/design-language.md'));
+  writeFileSync(join(out, 'README.md'), `# ${name}
+
+${description}
+
+Created from foxey-app-template (compose): Kotlin Multiplatform with Compose Multiplatform, Android target, package
+\`${pkg}\`.
+
+## Build and run
+
+JDK 17 (\`mise install\`) and the Android SDK (\`ANDROID_HOME\` or \`sdk.dir\` in \`local.properties\`).
+
+\`\`\`sh
+./gradlew :androidApp:assembleDebug     # APK in androidApp/build/outputs/apk/debug/
+./gradlew :shared:allTests              # host tests, including the colour contrast check
+\`\`\`
+
+Debug builds have a second launcher entry, "${name} design": the design gallery with the design system and every
+screen of this app on synthetic data. Add a page to \`shared/.../gallery/DesignGallery.kt\` for every new screen or
+state.
+
+## Design system
+
+\`ui/theme/FoxeyTokens.kt\`, \`ui/brand/AppMarks.kt\` and the launcher icon colours are generated by the template
+repository from its design tokens. Do not edit them here; regenerate them there and copy them over. The rules are in
+\`docs/design-language.md\` (see "Compose").
+`);
+  writeFileSync(join(out, 'AGENTS.md'), `# ${name}
+
+Read \`docs/design-language.md\` (including "Compose") before creating or changing any UI, copy or test.
+
+- Colours only from \`MaterialTheme.colorScheme\` and \`MaterialTheme.statusColors\`, sizes from \`FoxeyDimens\` and \`FoxeyShapes\`. No hex colours or sp sizes in screens.
+- All UI text in \`composeResources/values/strings.xml\`.
+- Every status has an icon and a text label. Every action has a visible label. Text reflows at 200% font scale.
+- Expressive APIs carry a per-declaration \`@OptIn(ExperimentalMaterial3ExpressiveApi::class)\`.
+- Every new screen or state gets a page in the design gallery.
+- Never edit the generated files (\`FoxeyTokens.kt\`, \`AppMarks.kt\`, launcher colours and foreground).
+`);
+  writeFileSync(join(out, '.gitattributes'), 'gradlew text eol=lf\n*.bat text eol=crlf\n*.jar binary\n*.ttf binary\n');
+  return { out, slug, pkg };
+}
+
+function walkDirs(dir) {
+  return readdirSync(dir).flatMap((f) => {
+    const p = join(dir, f);
+    return statSync(p).isDirectory() ? [p, ...walkDirs(p)] : [];
+  });
+}
+
 function parse(argv) {
   const [template, target, ...rest] = argv;
   const opts = { template, target };
@@ -98,6 +199,7 @@ function parse(argv) {
     if (rest[i] === '--name') opts.name = rest[++i];
     else if (rest[i] === '--description') opts.description = rest[++i];
     else if (rest[i] === '--logo') opts.logo = rest[++i];
+    else if (rest[i] === '--package') opts.pkg = rest[++i];
   }
   return opts;
 }
@@ -106,11 +208,11 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   try {
     const opts = parse(process.argv.slice(2));
     if (!opts.template || !opts.target || !opts.name) {
-      console.error('Usage: node scripts/create.mjs <website|spa|webapp> <target-dir> --name "My App" [--description "..."] [--logo front|side]');
+      console.error('Usage: node scripts/create.mjs <website|spa|webapp|compose> <target-dir> --name "My App" [--description "..."] [--logo front|side] [--package org.example.app]');
       process.exit(2);
     }
     const { out } = createApp(opts);
-    console.log(`Created ${out}\nNext: cd ${out} && npm run dev`);
+    console.log(`Created ${out}\nNext: cd ${out} && ${opts.template === 'compose' ? './gradlew :androidApp:assembleDebug' : 'npm run dev'}`);
   } catch (e) {
     console.error(e.message);
     process.exit(1);
